@@ -1,0 +1,15 @@
+{
+  "caseId" : "RECOVERY-AFTER-DOWNSTREAM-SUCCESS",
+  "requirementIds" : [ "R-RECOVERY", "R-RESULT-QUERY" ],
+  "scenario" : "recovery",
+  "given" : "供应商已处理，进程在本地成功落库前失去结果",
+  "expected" : "恢复后查询 APPLIED，修改接口总调用数保持 1",
+  "actual" : {
+    "status" : "SUCCEEDED",
+    "mutationCalls" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "crashWindowConvergesByStatusQuery",
+  "recordedAt" : "2026-07-14T11:45:32.696Z"
+}

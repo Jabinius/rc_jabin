@@ -1,0 +1,15 @@
+package com.rcjabin.notification.domain;
+
+public enum FailureCategory {
+    NETWORK_TRANSIENT,
+    RATE_LIMITED,
+    HTTP_TRANSIENT,
+    HTTP_PERMANENT,
+    BUSINESS_TRANSIENT,
+    BUSINESS_PERMANENT,
+    AUTHENTICATION,
+    PROTOCOL_ERROR,
+    OUTCOME_UNKNOWN,
+    QUERY_UNAVAILABLE,
+    CONFIGURATION
+}

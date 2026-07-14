@@ -1,0 +1,16 @@
+{
+  "caseId" : "UNKNOWN-NOT-FOUND",
+  "requirementIds" : [ "R-RESULT-QUERY", "R-IDEMPOTENCY" ],
+  "scenario" : "unknown-result",
+  "given" : "库存读取超时，查询确认 NOT_FOUND，随后重试成功",
+  "expected" : "确认未执行后沿用原请求号重试",
+  "actual" : {
+    "retryDelayMillis" : 1064,
+    "status" : "SUCCEEDED",
+    "sameRequestBody" : true
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "notFoundQueryAllowsRetryWithSameRequestId",
+  "recordedAt" : "2026-07-14T11:45:32.482Z"
+}

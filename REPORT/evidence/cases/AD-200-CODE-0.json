@@ -1,0 +1,17 @@
+{
+  "caseId" : "AD-200-CODE-0",
+  "requirementIds" : [ "R-ADAPTER", "R-SUCCESS" ],
+  "scenario" : "ad",
+  "given" : "广告供应商返回 HTTP 200 和业务码 0",
+  "expected" : "成功且请求映射包含 API Key 与幂等键",
+  "actual" : {
+    "method" : "POST",
+    "hasApiKey" : true,
+    "idempotencyKey" : "request-1",
+    "success" : true
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "adSuccessAndMapping",
+  "recordedAt" : "2026-07-14T11:45:25.046Z"
+}

@@ -1,0 +1,913 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API 通知系统结果验证报告</title><style>body{margin:0;background:#f5f7fb;color:#172033;font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1180px;margin:auto;padding:32px 22px 64px}h1{font-size:30px;margin:0 0 6px}h2{margin-top:38px;border-bottom:1px solid #dce2ec;padding-bottom:8px}h3{margin-top:26px}.sub{color:#657084}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}.card,.panel,.case{background:#fff;border:1px solid #dce2ec;border-radius:10px;padding:16px;box-shadow:0 2px 8px #1720330b}.num{font-size:26px;font-weight:700}.PASS{color:#087f5b}.FAIL{color:#c92a2a}.INCOMPLETE{color:#b26a00}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #dce2ec;padding:8px;text-align:left;vertical-align:top}th{background:#eef2f8}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{white-space:pre-wrap;word-break:break-word;background:#f7f9fc;padding:10px;border-radius:6px}.mind{overflow:auto;background:#fff;border:1px solid #dce2ec;border-radius:10px;padding:14px}.mind svg{min-width:980px}.node{fill:#f8fafc;stroke:#9aa7ba}.root{fill:#273c75;stroke:#273c75}.pass{fill:#e8f7f0;stroke:#2b9a6c}.fail{fill:#fff0f0;stroke:#d64545}.incomplete{fill:#fff5df;stroke:#d38a19}.edge{stroke:#aab4c3;stroke-width:1.4}.label{font-size:12px;fill:#172033}.root-label{font-size:15px;fill:white;font-weight:700}.case{margin:12px 0}.case-head{display:flex;gap:12px;align-items:center}.badge{font-weight:700;border-radius:12px;padding:2px 9px;background:#eef2f8}.meta{display:grid;grid-template-columns:130px 1fr;gap:5px 12px}.small{font-size:12px;color:#657084}.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow:auto;padding:10px 0;background:#f5f7fb;border-bottom:1px solid #dce2ec}.tab{white-space:nowrap;border:1px solid #bdc7d7;background:#fff;color:#34405a;border-radius:18px;padding:7px 13px;cursor:pointer}.tab.active{background:#273c75;color:#fff;border-color:#273c75}.tab-panel{display:none}.tab-panel.active{display:block}.raw{max-height:520px;overflow:auto;font-size:12px}.scroll{overflow:auto}.suite-pass{background:#e8f7f0}.suite-fail{background:#fff0f0}details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:#334e8c}@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr}.tabs{top:0}}</style></head><body><main><h1>API 通知系统结果验证报告</h1><div class="sub">基于确定性测试断言和持久化证据生成 · 2026-07-14T11:45:36.102Z</div><div class="cards"><div class="card"><div>总体结论</div><div class="num PASS">PASS</div></div><div class="card"><div>Case 总数</div><div class="num ">38</div></div><div class="card"><div>通过</div><div class="num PASS">38</div></div><div class="card"><div>失败</div><div class="num FAIL">0</div></div><div class="card"><div>不完整</div><div class="num INCOMPLETE">0</div></div></div><nav class="tabs" aria-label="报告分页"><button type="button" class="tab active" data-tab="overview">总览</button><button type="button" class="tab" data-tab="mindmap">思维导图</button><button type="button" class="tab" data-tab="trace">需求追踪</button><button type="button" class="tab" data-tab="cases">Case 结果</button><button type="button" class="tab" data-tab="junit">JUnit 明细</button><button type="button" class="tab" data-tab="audit">外呼审计</button><button type="button" class="tab" data-tab="sql">SQL 与调度</button><button type="button" class="tab" data-tab="evidence">环境与原始证据</button></nav><section class="tab-panel active" data-panel="overview"><h2>验证口径</h2><div class="panel"><p>结论直接来源于 JUnit 断言、固定供应商响应脚本、数据库状态和审计记录。所有必测 Case 均由清单声明；缺失、跳过、证据损坏均计为 INCOMPLETE。</p><p>内部接口返回 202 仅表示任务已持久化并接受异步处理；供应商操作成功由 HTTP 状态、业务码和状态查询策略共同判定。</p></div></section><section class="tab-panel" data-panel="mindmap"><h2>场景思维导图</h2><div class="mind"><svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1332" viewBox="0 0 1120 1332"><line class="edge" x1="190" y1="666" x2="300" y2="666"/><rect class="root" x="20" y="638" width="170" height="56" rx="7"/><text class="root-label" text-anchor="middle" x="105" y="671">API 通知系统结果验证</text><line class="edge" x1="190" y1="666" x2="300" y2="98"/><rect class="node" x="300" y="79" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="102">内部受理与幂等</text><line class="edge" x1="490" y1="98" x2="570" y2="30"/><a href="#case-accept-concurrent"><rect class="pass" x="570" y="17" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="34">ACCEPT-CONCURRENT  PASS</text></a><line class="edge" x1="490" y1="98" x2="570" y2="64"/><a href="#case-accept-duplicate-conflict"><rect class="pass" x="570" y="51" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="68">ACCEPT-DUPLICATE-CONFLICT  PASS</text></a><line class="edge" x1="490" y1="98" x2="570" y2="98"/><a href="#case-accept-duplicate-same"><rect class="pass" x="570" y="85" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="102">ACCEPT-DUPLICATE-SAME  PASS</text></a><line class="edge" x1="490" y1="98" x2="570" y2="132"/><a href="#case-accept-valid"><rect class="pass" x="570" y="119" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="136">ACCEPT-VALID  PASS</text></a><line class="edge" x1="490" y1="98" x2="570" y2="166"/><a href="#case-api-202-accepted"><rect class="pass" x="570" y="153" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="170">API-202-ACCEPTED  PASS</text></a><line class="edge" x1="190" y1="666" x2="300" y2="370"/><rect class="node" x="300" y="351" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="374">供应商协议与成功判定</text><line class="edge" x1="490" y1="370" x2="570" y2="200"/><a href="#case-ad-200-code-0"><rect class="pass" x="570" y="187" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="204">AD-200-CODE-0  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="234"/><a href="#case-ad-200-invalid-click"><rect class="pass" x="570" y="221" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="238">AD-200-INVALID-CLICK  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="268"/><a href="#case-ad-200-temp-busy"><rect class="pass" x="570" y="255" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="272">AD-200-TEMP-BUSY  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="302"/><a href="#case-ad-http-demo"><rect class="pass" x="570" y="289" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="306">AD-HTTP-DEMO  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="336"/><a href="#case-crm-409-already-status"><rect class="pass" x="570" y="323" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="340">CRM-409-ALREADY-STATUS  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="370"/><a href="#case-crm-http-demo"><rect class="pass" x="570" y="357" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="374">CRM-HTTP-DEMO  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="404"/><a href="#case-inventory-200-applied"><rect class="pass" x="570" y="391" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="408">INVENTORY-200-APPLIED  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="438"/><a href="#case-inventory-202-accepted"><rect class="pass" x="570" y="425" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="442">INVENTORY-202-ACCEPTED  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="472"/><a href="#case-inventory-http-demo"><rect class="pass" x="570" y="459" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="476">INVENTORY-HTTP-DEMO  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="506"/><a href="#case-protocol-malformed-body"><rect class="pass" x="570" y="493" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="510">PROTOCOL-MALFORMED-BODY  PASS</text></a><line class="edge" x1="490" y1="370" x2="570" y2="540"/><a href="#case-vendor-no-query-contract"><rect class="pass" x="570" y="527" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="544">VENDOR-NO-QUERY-CONTRACT  PASS</text></a><line class="edge" x1="190" y1="666" x2="300" y2="659"/><rect class="node" x="300" y="640" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="663">未知结果与二次确认</text><line class="edge" x1="490" y1="659" x2="570" y2="574"/><a href="#case-recovery-after-downstream-success"><rect class="pass" x="570" y="561" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="578">RECOVERY-AFTER-DOWNSTREAM-SUCCESS  PASS</text></a><line class="edge" x1="490" y1="659" x2="570" y2="608"/><a href="#case-unknown-applied"><rect class="pass" x="570" y="595" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="612">UNKNOWN-APPLIED  PASS</text></a><line class="edge" x1="490" y1="659" x2="570" y2="642"/><a href="#case-unknown-not-found"><rect class="pass" x="570" y="629" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="646">UNKNOWN-NOT-FOUND  PASS</text></a><line class="edge" x1="490" y1="659" x2="570" y2="676"/><a href="#case-unknown-processing"><rect class="pass" x="570" y="663" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="680">UNKNOWN-PROCESSING  PASS</text></a><line class="edge" x1="490" y1="659" x2="570" y2="710"/><a href="#case-unknown-query-unavailable"><rect class="pass" x="570" y="697" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="714">UNKNOWN-QUERY-UNAVAILABLE  PASS</text></a><line class="edge" x1="490" y1="659" x2="570" y2="744"/><a href="#case-unknown-rejected"><rect class="pass" x="570" y="731" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="748">UNKNOWN-REJECTED  PASS</text></a><line class="edge" x1="190" y1="666" x2="300" y2="897"/><rect class="node" x="300" y="878" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="901">条件化重试与补偿</text><line class="edge" x1="490" y1="897" x2="570" y2="778"/><a href="#case-compensate-failure"><rect class="pass" x="570" y="765" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="782">COMPENSATE-FAILURE  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="812"/><a href="#case-compensate-idempotent"><rect class="pass" x="570" y="799" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="816">COMPENSATE-IDEMPOTENT  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="846"/><a href="#case-compensate-inventory"><rect class="pass" x="570" y="833" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="850">COMPENSATE-INVENTORY  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="880"/><a href="#case-crm-auth-failure"><rect class="pass" x="570" y="867" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="884">CRM-AUTH-FAILURE  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="914"/><a href="#case-http-429-retry-after"><rect class="pass" x="570" y="901" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="918">HTTP-429-RETRY-AFTER  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="948"/><a href="#case-retry-exhausted-ad"><rect class="pass" x="570" y="935" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="952">RETRY-EXHAUSTED-AD  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="982"/><a href="#case-retry-permanent-zero"><rect class="pass" x="570" y="969" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="986">RETRY-PERMANENT-ZERO  PASS</text></a><line class="edge" x1="490" y1="897" x2="570" y2="1016"/><a href="#case-retry-transient-then-success"><rect class="pass" x="570" y="1003" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1020">RETRY-TRANSIENT-THEN-SUCCESS  PASS</text></a><line class="edge" x1="190" y1="666" x2="300" y2="1152"/><rect class="node" x="300" y="1133" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="1156">调度、恢复与治理</text><line class="edge" x1="490" y1="1152" x2="570" y2="1050"/><a href="#case-governance-bulk-replay"><rect class="pass" x="570" y="1037" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1054">GOVERNANCE-BULK-REPLAY  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1084"/><a href="#case-governance-pause"><rect class="pass" x="570" y="1071" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1088">GOVERNANCE-PAUSE  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1118"/><a href="#case-recovery-file-h2"><rect class="pass" x="570" y="1105" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1122">RECOVERY-FILE-H2  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1152"/><a href="#case-schedule-batch-drain"><rect class="pass" x="570" y="1139" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1156">SCHEDULE-BATCH-DRAIN  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1186"/><a href="#case-schedule-concurrent-claim"><rect class="pass" x="570" y="1173" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1190">SCHEDULE-CONCURRENT-CLAIM  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1220"/><a href="#case-schedule-due-only"><rect class="pass" x="570" y="1207" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1224">SCHEDULE-DUE-ONLY  PASS</text></a><line class="edge" x1="490" y1="1152" x2="570" y2="1254"/><a href="#case-schedule-index-plan"><rect class="pass" x="570" y="1241" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1258">SCHEDULE-INDEX-PLAN  PASS</text></a><line class="edge" x1="190" y1="666" x2="300" y2="1288"/><rect class="node" x="300" y="1269" width="190" height="38" rx="7"/><text class="label" text-anchor="middle" x="395" y="1292">审计与安全</text><line class="edge" x1="490" y1="1288" x2="570" y2="1288"/><a href="#case-audit-redaction"><rect class="pass" x="570" y="1275" width="360" height="26" rx="7"/><text class="label" text-anchor="start" x="582" y="1292">AUDIT-REDACTION  PASS</text></a></svg></div></section><section class="tab-panel" data-panel="trace"><h2>需求追踪矩阵</h2><div class="scroll"><table><thead><tr><th>需求编号</th><th>Case</th><th>场景</th><th>断言目标</th><th>结果</th><th>证据</th></tr></thead><tbody><tr><td>R-IDEMPOTENCY, R-CONCURRENCY</td><td><a class="case-link" href="#case-accept-concurrent">ACCEPT-CONCURRENT</a></td><td>acceptance</td><td>唯一索引收敛为一个任务</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/ACCEPT-CONCURRENT.json</code></td></tr><tr><td>R-IDEMPOTENCY</td><td><a class="case-link" href="#case-accept-duplicate-conflict">ACCEPT-DUPLICATE-CONFLICT</a></td><td>acceptance</td><td>抛出幂等冲突且不创建新任务</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/ACCEPT-DUPLICATE-CONFLICT.json</code></td></tr><tr><td>R-IDEMPOTENCY</td><td><a class="case-link" href="#case-accept-duplicate-same">ACCEPT-DUPLICATE-SAME</a></td><td>acceptance</td><td>返回原任务且数据库只有一条记录</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/ACCEPT-DUPLICATE-SAME.json</code></td></tr><tr><td>R-ACCEPT, R-PERSIST</td><td><a class="case-link" href="#case-accept-valid">ACCEPT-VALID</a></td><td>acceptance</td><td>任务在返回前持久化为 PENDING 并带有调度时间</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/ACCEPT-VALID.json</code></td></tr><tr><td>R-ADAPTER, R-SUCCESS</td><td><a class="case-link" href="#case-ad-200-code-0">AD-200-CODE-0</a></td><td>ad</td><td>成功且请求映射包含 API Key 与幂等键</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/AD-200-CODE-0.json</code></td></tr><tr><td>R-PERMANENT-FAILURE</td><td><a class="case-link" href="#case-ad-200-invalid-click">AD-200-INVALID-CLICK</a></td><td>ad</td><td>分类为永久业务失败</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/AD-200-INVALID-CLICK.json</code></td></tr><tr><td>R-BUSINESS-CODE, R-RETRY</td><td><a class="case-link" href="#case-ad-200-temp-busy">AD-200-TEMP-BUSY</a></td><td>ad</td><td>分类为可重试业务失败</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/AD-200-TEMP-BUSY.json</code></td></tr><tr><td>R-DEMO-AD, R-UNIFIED-GATEWAY</td><td><a class="case-link" href="#case-ad-http-demo">AD-HTTP-DEMO</a></td><td>ad</td><td>真实 POST 请求格式正确并解析成功响应</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/AD-HTTP-DEMO.json</code></td></tr><tr><td>R-ACCEPT, R-202-SEMANTICS</td><td><a class="case-link" href="#case-api-202-accepted">API-202-ACCEPTED</a></td><td>api</td><td>返回 202、任务编号、ACCEPTED 和状态查询 Location</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/API-202-ACCEPTED.json</code></td></tr><tr><td>R-AUDIT, R-SECURITY</td><td><a class="case-link" href="#case-audit-redaction">AUDIT-REDACTION</a></td><td>audit</td><td>统一网关产生审计且敏感字段被屏蔽</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/AUDIT-REDACTION.json</code></td></tr><tr><td>R-COMPENSATION, R-ALERT</td><td><a class="case-link" href="#case-compensate-failure">COMPENSATE-FAILURE</a></td><td>inventory</td><td>有限重试后进入 COMPENSATION_FAILED</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/COMPENSATE-FAILURE.json</code></td></tr><tr><td>R-COMPENSATION, R-IDEMPOTENCY</td><td><a class="case-link" href="#case-compensate-idempotent">COMPENSATE-IDEMPOTENT</a></td><td>inventory</td><td>两次返回成功且订单只发生一次状态迁移</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/COMPENSATE-IDEMPOTENT.json</code></td></tr><tr><td>R-COMPENSATION</td><td><a class="case-link" href="#case-compensate-inventory">COMPENSATE-INVENTORY</a></td><td>inventory</td><td>订单状态通过幂等补偿端口更新为 INVENTORY_FAILED</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/COMPENSATE-INVENTORY.json</code></td></tr><tr><td>R-IDEMPOTENCY, R-CRM</td><td><a class="case-link" href="#case-crm-409-already-status">CRM-409-ALREADY-STATUS</a></td><td>crm</td><td>映射为幂等成功</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/CRM-409-ALREADY-STATUS.json</code></td></tr><tr><td>R-ALERT, R-NO-USELESS-RETRY</td><td><a class="case-link" href="#case-crm-auth-failure">CRM-AUTH-FAILURE</a></td><td>crm</td><td>任务暂停、供应商操作暂停且无重试</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/CRM-AUTH-FAILURE.json</code></td></tr><tr><td>R-DEMO-CRM, R-UNIFIED-GATEWAY</td><td><a class="case-link" href="#case-crm-http-demo">CRM-HTTP-DEMO</a></td><td>crm</td><td>真实 PATCH 请求和 Bearer 鉴权正确</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/CRM-HTTP-DEMO.json</code></td></tr><tr><td>R-BULK-REPLAY, R-IDEMPOTENCY</td><td><a class="case-link" href="#case-governance-bulk-replay">GOVERNANCE-BULK-REPLAY</a></td><td>governance</td><td>全部进入 RETRY_WAIT，幂等键不变并记录批次号</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/GOVERNANCE-BULK-REPLAY.json</code></td></tr><tr><td>R-ALERT, R-GOVERNANCE</td><td><a class="case-link" href="#case-governance-pause">GOVERNANCE-PAUSE</a></td><td>governance</td><td>操作暂停并只产生聚合暂停事件</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/GOVERNANCE-PAUSE.json</code></td></tr><tr><td>R-RETRY, R-RATE-LIMIT</td><td><a class="case-link" href="#case-http-429-retry-after">HTTP-429-RETRY-AFTER</a></td><td>retry</td><td>等待时间受本地 60 秒上限约束</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/HTTP-429-RETRY-AFTER.json</code></td></tr><tr><td>R-INVENTORY, R-SUCCESS</td><td><a class="case-link" href="#case-inventory-200-applied">INVENTORY-200-APPLIED</a></td><td>inventory</td><td>任务成功且不发起状态查询或补偿</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/INVENTORY-200-APPLIED.json</code></td></tr><tr><td>R-202-SEMANTICS, R-RESULT-QUERY</td><td><a class="case-link" href="#case-inventory-202-accepted">INVENTORY-202-ACCEPTED</a></td><td>inventory</td><td>结果未知并进入状态查询，不能直接成功</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/INVENTORY-202-ACCEPTED.json</code></td></tr><tr><td>R-DEMO-INVENTORY, R-UNIFIED-GATEWAY</td><td><a class="case-link" href="#case-inventory-http-demo">INVENTORY-HTTP-DEMO</a></td><td>inventory</td><td>真实表单请求包含稳定请求号和负库存变化</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/INVENTORY-HTTP-DEMO.json</code></td></tr><tr><td>R-PROTOCOL-ERROR</td><td><a class="case-link" href="#case-protocol-malformed-body">PROTOCOL-MALFORMED-BODY</a></td><td>provider-common</td><td>分类为协议异常并允许有限重试</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/PROTOCOL-MALFORMED-BODY.json</code></td></tr><tr><td>R-RECOVERY, R-RESULT-QUERY</td><td><a class="case-link" href="#case-recovery-after-downstream-success">RECOVERY-AFTER-DOWNSTREAM-SUCCESS</a></td><td>recovery</td><td>恢复后查询 APPLIED，修改接口总调用数保持 1</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/RECOVERY-AFTER-DOWNSTREAM-SUCCESS.json</code></td></tr><tr><td>R-PERSIST, R-RECOVERY</td><td><a class="case-link" href="#case-recovery-file-h2">RECOVERY-FILE-H2</a></td><td>recovery</td><td>任务保持 PENDING 并可继续读取</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/RECOVERY-FILE-H2.json</code></td></tr><tr><td>R-RETRY, R-BULK-REPLAY</td><td><a class="case-link" href="#case-retry-exhausted-ad">RETRY-EXHAUSTED-AD</a></td><td>ad</td><td>进入 RETRY_EXHAUSTED 并保留任务</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/RETRY-EXHAUSTED-AD.json</code></td></tr><tr><td>R-PERMANENT-FAILURE, R-COMPENSATION</td><td><a class="case-link" href="#case-retry-permanent-zero">RETRY-PERMANENT-ZERO</a></td><td>inventory</td><td>不重试修改接口并更新订单为 INVENTORY_FAILED</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/RETRY-PERMANENT-ZERO.json</code></td></tr><tr><td>R-RETRY</td><td><a class="case-link" href="#case-retry-transient-then-success">RETRY-TRANSIENT-THEN-SUCCESS</a></td><td>retry</td><td>按确定退避时间执行第二次调用并成功</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/RETRY-TRANSIENT-THEN-SUCCESS.json</code></td></tr><tr><td>R-SCHEDULER</td><td><a class="case-link" href="#case-schedule-batch-drain">SCHEDULE-BATCH-DRAIN</a></td><td>scheduler</td><td>按 100、100、5 三批读取，无 OFFSET 且无遗漏</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/SCHEDULE-BATCH-DRAIN.json</code></td></tr><tr><td>R-CONCURRENCY, R-SCHEDULER</td><td><a class="case-link" href="#case-schedule-concurrent-claim">SCHEDULE-CONCURRENT-CLAIM</a></td><td>scheduler</td><td>只有一个条件更新领取成功</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/SCHEDULE-CONCURRENT-CLAIM.json</code></td></tr><tr><td>R-SCHEDULER-INDEX</td><td><a class="case-link" href="#case-schedule-due-only">SCHEDULE-DUE-ONLY</a></td><td>scheduler</td><td>固定批次查询只返回到期任务并按时间和 ID 排序</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/SCHEDULE-DUE-ONLY.json</code></td></tr><tr><td>R-SCHEDULER-INDEX</td><td><a class="case-link" href="#case-schedule-index-plan">SCHEDULE-INDEX-PLAN</a></td><td>scheduler</td><td>两个计划均使用 idx_notification_task_next_action</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/SCHEDULE-INDEX-PLAN.json</code></td></tr><tr><td>R-RESULT-QUERY, R-IDEMPOTENCY</td><td><a class="case-link" href="#case-unknown-applied">UNKNOWN-APPLIED</a></td><td>unknown-result</td><td>任务成功且修改接口调用总数为 1</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/UNKNOWN-APPLIED.json</code></td></tr><tr><td>R-RESULT-QUERY, R-IDEMPOTENCY</td><td><a class="case-link" href="#case-unknown-not-found">UNKNOWN-NOT-FOUND</a></td><td>unknown-result</td><td>确认未执行后沿用原请求号重试</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/UNKNOWN-NOT-FOUND.json</code></td></tr><tr><td>R-RESULT-QUERY</td><td><a class="case-link" href="#case-unknown-processing">UNKNOWN-PROCESSING</a></td><td>unknown-result</td><td>只重复查询且不重复修改</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/UNKNOWN-PROCESSING.json</code></td></tr><tr><td>R-RESULT-QUERY, R-ALERT</td><td><a class="case-link" href="#case-unknown-query-unavailable">UNKNOWN-QUERY-UNAVAILABLE</a></td><td>unknown-result</td><td>进入 SUSPENDED 且修改接口不重复调用</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/UNKNOWN-QUERY-UNAVAILABLE.json</code></td></tr><tr><td>R-RESULT-QUERY, R-COMPENSATION</td><td><a class="case-link" href="#case-unknown-rejected">UNKNOWN-REJECTED</a></td><td>unknown-result</td><td>禁止修改重试并更新订单为库存失败</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/UNKNOWN-REJECTED.json</code></td></tr><tr><td>R-RESULT-QUERY</td><td><a class="case-link" href="#case-vendor-no-query-contract">VENDOR-NO-QUERY-CONTRACT</a></td><td>provider-contract</td><td>注册表拒绝加载</td><td class="PASS">PASS</td><td><code>REPORT/evidence/cases/VENDOR-NO-QUERY-CONTRACT.json</code></td></tr></tbody></table></div></section><section class="tab-panel" data-panel="cases"><h2>逐 Case 验证结果</h2><h3>内部受理与幂等</h3><article class="case" id="case-accept-concurrent"><div class="case-head"><strong>ACCEPT-CONCURRENT</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>acceptance</span><span>前置条件</span><span>两个线程同时提交相同业务事件</span><span>期望</span><span>唯一索引收敛为一个任务</span><span>实际结果</span><pre>{
+  &quot;sameNotificationId&quot; : true,
+  &quot;rowCount&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#concurrentDuplicateCreatesOneTask</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;ACCEPT-CONCURRENT&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-IDEMPOTENCY&quot;, &quot;R-CONCURRENCY&quot; ],
+  &quot;scenario&quot; : &quot;acceptance&quot;,
+  &quot;given&quot; : &quot;两个线程同时提交相同业务事件&quot;,
+  &quot;expected&quot; : &quot;唯一索引收敛为一个任务&quot;,
+  &quot;actual&quot; : {
+    &quot;sameNotificationId&quot; : true,
+    &quot;rowCount&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;concurrentDuplicateCreatesOneTask&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:26.988Z&quot;
+}</pre></details></article><article class="case" id="case-accept-duplicate-conflict"><div class="case-head"><strong>ACCEPT-DUPLICATE-CONFLICT</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>acceptance</span><span>前置条件</span><span>同一幂等键携带不同 Payload 指纹</span><span>期望</span><span>抛出幂等冲突且不创建新任务</span><span>实际结果</span><pre>{
+  &quot;errorType&quot; : &quot;IdempotencyConflictException&quot;,
+  &quot;rowCount&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#duplicateDifferentPayloadConflicts</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;ACCEPT-DUPLICATE-CONFLICT&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;acceptance&quot;,
+  &quot;given&quot; : &quot;同一幂等键携带不同 Payload 指纹&quot;,
+  &quot;expected&quot; : &quot;抛出幂等冲突且不创建新任务&quot;,
+  &quot;actual&quot; : {
+    &quot;errorType&quot; : &quot;IdempotencyConflictException&quot;,
+    &quot;rowCount&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;duplicateDifferentPayloadConflicts&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:27.840Z&quot;
+}</pre></details></article><article class="case" id="case-accept-duplicate-same"><div class="case-head"><strong>ACCEPT-DUPLICATE-SAME</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>acceptance</span><span>前置条件</span><span>同一幂等键和相同 Payload 提交两次</span><span>期望</span><span>返回原任务且数据库只有一条记录</span><span>实际结果</span><pre>{
+  &quot;sameNotificationId&quot; : true,
+  &quot;rowCount&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#duplicateSamePayloadReturnsOriginalTask</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;ACCEPT-DUPLICATE-SAME&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;acceptance&quot;,
+  &quot;given&quot; : &quot;同一幂等键和相同 Payload 提交两次&quot;,
+  &quot;expected&quot; : &quot;返回原任务且数据库只有一条记录&quot;,
+  &quot;actual&quot; : {
+    &quot;sameNotificationId&quot; : true,
+    &quot;rowCount&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;duplicateSamePayloadReturnsOriginalTask&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:26.561Z&quot;
+}</pre></details></article><article class="case" id="case-accept-valid"><div class="case-head"><strong>ACCEPT-VALID</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>acceptance</span><span>前置条件</span><span>合法广告通知</span><span>期望</span><span>任务在返回前持久化为 PENDING 并带有调度时间</span><span>实际结果</span><pre>{
+  &quot;created&quot; : true,
+  &quot;status&quot; : &quot;PENDING&quot;,
+  &quot;nextActionAt&quot; : &quot;2026-07-14T02:00:00Z&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#acceptsAndPersistsValidTask</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;ACCEPT-VALID&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-ACCEPT&quot;, &quot;R-PERSIST&quot; ],
+  &quot;scenario&quot; : &quot;acceptance&quot;,
+  &quot;given&quot; : &quot;合法广告通知&quot;,
+  &quot;expected&quot; : &quot;任务在返回前持久化为 PENDING 并带有调度时间&quot;,
+  &quot;actual&quot; : {
+    &quot;created&quot; : true,
+    &quot;status&quot; : &quot;PENDING&quot;,
+    &quot;nextActionAt&quot; : &quot;2026-07-14T02:00:00Z&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;acceptsAndPersistsValidTask&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:28.055Z&quot;
+}</pre></details></article><article class="case" id="case-api-202-accepted"><div class="case-head"><strong>API-202-ACCEPTED</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>api</span><span>前置条件</span><span>内部业务系统提交合法异步通知</span><span>期望</span><span>返回 202、任务编号、ACCEPTED 和状态查询 Location</span><span>实际结果</span><pre>{
+  &quot;httpStatus&quot; : 202,
+  &quot;location&quot; : &quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8&quot;,
+  &quot;body&quot; : &quot;{\&quot;notificationId\&quot;:\&quot;a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;,\&quot;status\&quot;:\&quot;ACCEPTED\&quot;,\&quot;created\&quot;:true,\&quot;statusUrl\&quot;:\&quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;}&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.api.NotificationApiVerificationTest#acceptedResponseUsesStandardAsyncSemantics</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;API-202-ACCEPTED&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-ACCEPT&quot;, &quot;R-202-SEMANTICS&quot; ],
+  &quot;scenario&quot; : &quot;api&quot;,
+  &quot;given&quot; : &quot;内部业务系统提交合法异步通知&quot;,
+  &quot;expected&quot; : &quot;返回 202、任务编号、ACCEPTED 和状态查询 Location&quot;,
+  &quot;actual&quot; : {
+    &quot;httpStatus&quot; : 202,
+    &quot;location&quot; : &quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8&quot;,
+    &quot;body&quot; : &quot;{\&quot;notificationId\&quot;:\&quot;a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;,\&quot;status\&quot;:\&quot;ACCEPTED\&quot;,\&quot;created\&quot;:true,\&quot;statusUrl\&quot;:\&quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;}&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.api.NotificationApiVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;acceptedResponseUsesStandardAsyncSemantics&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:30.042Z&quot;
+}</pre></details></article><h3>供应商协议与成功判定</h3><article class="case" id="case-ad-200-code-0"><div class="case-head"><strong>AD-200-CODE-0</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>ad</span><span>前置条件</span><span>广告供应商返回 HTTP 200 和业务码 0</span><span>期望</span><span>成功且请求映射包含 API Key 与幂等键</span><span>实际结果</span><pre>{
+  &quot;method&quot; : &quot;POST&quot;,
+  &quot;hasApiKey&quot; : true,
+  &quot;idempotencyKey&quot; : &quot;request-1&quot;,
+  &quot;success&quot; : true
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adSuccessAndMapping</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;AD-200-CODE-0&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-ADAPTER&quot;, &quot;R-SUCCESS&quot; ],
+  &quot;scenario&quot; : &quot;ad&quot;,
+  &quot;given&quot; : &quot;广告供应商返回 HTTP 200 和业务码 0&quot;,
+  &quot;expected&quot; : &quot;成功且请求映射包含 API Key 与幂等键&quot;,
+  &quot;actual&quot; : {
+    &quot;method&quot; : &quot;POST&quot;,
+    &quot;hasApiKey&quot; : true,
+    &quot;idempotencyKey&quot; : &quot;request-1&quot;,
+    &quot;success&quot; : true
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;adSuccessAndMapping&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.046Z&quot;
+}</pre></details></article><article class="case" id="case-ad-200-invalid-click"><div class="case-head"><strong>AD-200-INVALID-CLICK</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>ad</span><span>前置条件</span><span>广告供应商返回 click id 无效</span><span>期望</span><span>分类为永久业务失败</span><span>实际结果</span><pre>{
+  &quot;evaluation&quot; : &quot;PERMANENT&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adInvalidClickIsPermanent</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;AD-200-INVALID-CLICK&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-PERMANENT-FAILURE&quot; ],
+  &quot;scenario&quot; : &quot;ad&quot;,
+  &quot;given&quot; : &quot;广告供应商返回 click id 无效&quot;,
+  &quot;expected&quot; : &quot;分类为永久业务失败&quot;,
+  &quot;actual&quot; : {
+    &quot;evaluation&quot; : &quot;PERMANENT&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;adInvalidClickIsPermanent&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.037Z&quot;
+}</pre></details></article><article class="case" id="case-ad-200-temp-busy"><div class="case-head"><strong>AD-200-TEMP-BUSY</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>ad</span><span>前置条件</span><span>广告供应商返回 HTTP 200 和业务码 1008</span><span>期望</span><span>分类为可重试业务失败</span><span>实际结果</span><pre>{
+  &quot;evaluation&quot; : &quot;RETRYABLE&quot;,
+  &quot;vendorCode&quot; : &quot;1008&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adBusinessCodeCanFailWithinHttp200</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;AD-200-TEMP-BUSY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-BUSINESS-CODE&quot;, &quot;R-RETRY&quot; ],
+  &quot;scenario&quot; : &quot;ad&quot;,
+  &quot;given&quot; : &quot;广告供应商返回 HTTP 200 和业务码 1008&quot;,
+  &quot;expected&quot; : &quot;分类为可重试业务失败&quot;,
+  &quot;actual&quot; : {
+    &quot;evaluation&quot; : &quot;RETRYABLE&quot;,
+    &quot;vendorCode&quot; : &quot;1008&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;adBusinessCodeCanFailWithinHttp200&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.042Z&quot;
+}</pre></details></article><article class="case" id="case-ad-http-demo"><div class="case-head"><strong>AD-HTTP-DEMO</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>ad</span><span>前置条件</span><span>广告适配器通过统一网关调用本地 HTTP 供应商</span><span>期望</span><span>真实 POST 请求格式正确并解析成功响应</span><span>实际结果</span><pre>{
+  &quot;method&quot; : &quot;POST&quot;,
+  &quot;path&quot; : &quot;/v1/conversions/register&quot;,
+  &quot;body&quot; : &quot;{\&quot;click_id\&quot;:\&quot;C1\&quot;,\&quot;user_ref\&quot;:\&quot;U1\&quot;,\&quot;registered_at\&quot;:1}&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#adDemoUsesRealLocalHttpCall</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;AD-HTTP-DEMO&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-DEMO-AD&quot;, &quot;R-UNIFIED-GATEWAY&quot; ],
+  &quot;scenario&quot; : &quot;ad&quot;,
+  &quot;given&quot; : &quot;广告适配器通过统一网关调用本地 HTTP 供应商&quot;,
+  &quot;expected&quot; : &quot;真实 POST 请求格式正确并解析成功响应&quot;,
+  &quot;actual&quot; : {
+    &quot;method&quot; : &quot;POST&quot;,
+    &quot;path&quot; : &quot;/v1/conversions/register&quot;,
+    &quot;body&quot; : &quot;{\&quot;click_id\&quot;:\&quot;C1\&quot;,\&quot;user_ref\&quot;:\&quot;U1\&quot;,\&quot;registered_at\&quot;:1}&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;adDemoUsesRealLocalHttpCall&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.424Z&quot;
+}</pre></details></article><article class="case" id="case-crm-409-already-status"><div class="case-head"><strong>CRM-409-ALREADY-STATUS</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>crm</span><span>前置条件</span><span>CRM 返回 409 和 ALREADY_IN_STATUS</span><span>期望</span><span>映射为幂等成功</span><span>实际结果</span><pre>{
+  &quot;success&quot; : true
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#crmAlreadyInStatusIsSuccess</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;CRM-409-ALREADY-STATUS&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-IDEMPOTENCY&quot;, &quot;R-CRM&quot; ],
+  &quot;scenario&quot; : &quot;crm&quot;,
+  &quot;given&quot; : &quot;CRM 返回 409 和 ALREADY_IN_STATUS&quot;,
+  &quot;expected&quot; : &quot;映射为幂等成功&quot;,
+  &quot;actual&quot; : {
+    &quot;success&quot; : true
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;crmAlreadyInStatusIsSuccess&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.051Z&quot;
+}</pre></details></article><article class="case" id="case-crm-http-demo"><div class="case-head"><strong>CRM-HTTP-DEMO</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>crm</span><span>前置条件</span><span>CRM 适配器通过统一网关调用本地 HTTP 供应商</span><span>期望</span><span>真实 PATCH 请求和 Bearer 鉴权正确</span><span>实际结果</span><pre>{
+  &quot;method&quot; : &quot;PATCH&quot;,
+  &quot;authorizationPresent&quot; : true
+}</pre><span>执行位置</span><code>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#crmDemoUsesRealPatchCall</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;CRM-HTTP-DEMO&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-DEMO-CRM&quot;, &quot;R-UNIFIED-GATEWAY&quot; ],
+  &quot;scenario&quot; : &quot;crm&quot;,
+  &quot;given&quot; : &quot;CRM 适配器通过统一网关调用本地 HTTP 供应商&quot;,
+  &quot;expected&quot; : &quot;真实 PATCH 请求和 Bearer 鉴权正确&quot;,
+  &quot;actual&quot; : {
+    &quot;method&quot; : &quot;PATCH&quot;,
+    &quot;authorizationPresent&quot; : true
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;crmDemoUsesRealPatchCall&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.430Z&quot;
+}</pre></details></article><article class="case" id="case-inventory-200-applied"><div class="case-head"><strong>INVENTORY-200-APPLIED</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>库存供应商明确返回 APPLIED</span><span>期望</span><span>任务成功且不发起状态查询或补偿</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;mutationCalls&quot; : 1,
+  &quot;queryCalls&quot; : 0
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#inventoryAppliedSucceeds</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;INVENTORY-200-APPLIED&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-INVENTORY&quot;, &quot;R-SUCCESS&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;库存供应商明确返回 APPLIED&quot;,
+  &quot;expected&quot; : &quot;任务成功且不发起状态查询或补偿&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;mutationCalls&quot; : 1,
+    &quot;queryCalls&quot; : 0
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;inventoryAppliedSucceeds&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:31.596Z&quot;
+}</pre></details></article><article class="case" id="case-inventory-202-accepted"><div class="case-head"><strong>INVENTORY-202-ACCEPTED</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>库存返回 HTTP 202 和 X-Accepted=true</span><span>期望</span><span>结果未知并进入状态查询，不能直接成功</span><span>实际结果</span><pre>{
+  &quot;success&quot; : false,
+  &quot;evaluation&quot; : &quot;UNKNOWN&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#inventoryAcceptedRequiresQuery</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;INVENTORY-202-ACCEPTED&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-202-SEMANTICS&quot;, &quot;R-RESULT-QUERY&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;库存返回 HTTP 202 和 X-Accepted=true&quot;,
+  &quot;expected&quot; : &quot;结果未知并进入状态查询，不能直接成功&quot;,
+  &quot;actual&quot; : {
+    &quot;success&quot; : false,
+    &quot;evaluation&quot; : &quot;UNKNOWN&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;inventoryAcceptedRequiresQuery&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.035Z&quot;
+}</pre></details></article><article class="case" id="case-inventory-http-demo"><div class="case-head"><strong>INVENTORY-HTTP-DEMO</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>库存适配器通过统一网关调用本地 HTTP 供应商</span><span>期望</span><span>真实表单请求包含稳定请求号和负库存变化</span><span>实际结果</span><pre>{
+  &quot;method&quot; : &quot;POST&quot;,
+  &quot;body&quot; : &quot;request_no=request-1&amp;sku=SKU-1&amp;delta=-2&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#inventoryDemoUsesRealFormCall</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;INVENTORY-HTTP-DEMO&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-DEMO-INVENTORY&quot;, &quot;R-UNIFIED-GATEWAY&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;库存适配器通过统一网关调用本地 HTTP 供应商&quot;,
+  &quot;expected&quot; : &quot;真实表单请求包含稳定请求号和负库存变化&quot;,
+  &quot;actual&quot; : {
+    &quot;method&quot; : &quot;POST&quot;,
+    &quot;body&quot; : &quot;request_no=request-1&amp;sku=SKU-1&amp;delta=-2&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;inventoryDemoUsesRealFormCall&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.435Z&quot;
+}</pre></details></article><article class="case" id="case-protocol-malformed-body"><div class="case-head"><strong>PROTOCOL-MALFORMED-BODY</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>provider-common</span><span>前置条件</span><span>供应商返回无法解析的 JSON</span><span>期望</span><span>分类为协议异常并允许有限重试</span><span>实际结果</span><pre>{
+  &quot;evaluation&quot; : &quot;RETRYABLE&quot;,
+  &quot;category&quot; : &quot;PROTOCOL_ERROR&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#malformedBodyIsProtocolError</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;PROTOCOL-MALFORMED-BODY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-PROTOCOL-ERROR&quot; ],
+  &quot;scenario&quot; : &quot;provider-common&quot;,
+  &quot;given&quot; : &quot;供应商返回无法解析的 JSON&quot;,
+  &quot;expected&quot; : &quot;分类为协议异常并允许有限重试&quot;,
+  &quot;actual&quot; : {
+    &quot;evaluation&quot; : &quot;RETRYABLE&quot;,
+    &quot;category&quot; : &quot;PROTOCOL_ERROR&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;malformedBodyIsProtocolError&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.006Z&quot;
+}</pre></details></article><article class="case" id="case-vendor-no-query-contract"><div class="case-head"><strong>VENDOR-NO-QUERY-CONTRACT</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>provider-contract</span><span>前置条件</span><span>关键供应商适配器缺少结果查询策略</span><span>期望</span><span>注册表拒绝加载</span><span>实际结果</span><pre>{
+  &quot;errorType&quot; : &quot;IllegalStateException&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.provider.ProviderStrategyVerificationTest#registryRejectsAdapterWithoutQueryContract</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;VENDOR-NO-QUERY-CONTRACT&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot; ],
+  &quot;scenario&quot; : &quot;provider-contract&quot;,
+  &quot;given&quot; : &quot;关键供应商适配器缺少结果查询策略&quot;,
+  &quot;expected&quot; : &quot;注册表拒绝加载&quot;,
+  &quot;actual&quot; : {
+    &quot;errorType&quot; : &quot;IllegalStateException&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;registryRejectsAdapterWithoutQueryContract&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.040Z&quot;
+}</pre></details></article><h3>未知结果与二次确认</h3><article class="case" id="case-recovery-after-downstream-success"><div class="case-head"><strong>RECOVERY-AFTER-DOWNSTREAM-SUCCESS</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>recovery</span><span>前置条件</span><span>供应商已处理，进程在本地成功落库前失去结果</span><span>期望</span><span>恢复后查询 APPLIED，修改接口总调用数保持 1</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;mutationCalls&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#crashWindowConvergesByStatusQuery</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;RECOVERY-AFTER-DOWNSTREAM-SUCCESS&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RECOVERY&quot;, &quot;R-RESULT-QUERY&quot; ],
+  &quot;scenario&quot; : &quot;recovery&quot;,
+  &quot;given&quot; : &quot;供应商已处理，进程在本地成功落库前失去结果&quot;,
+  &quot;expected&quot; : &quot;恢复后查询 APPLIED，修改接口总调用数保持 1&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;mutationCalls&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;crashWindowConvergesByStatusQuery&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:32.696Z&quot;
+}</pre></details></article><article class="case" id="case-unknown-applied"><div class="case-head"><strong>UNKNOWN-APPLIED</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>unknown-result</span><span>前置条件</span><span>库存读取超时，状态查询返回 APPLIED</span><span>期望</span><span>任务成功且修改接口调用总数为 1</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;mutationCalls&quot; : 1,
+  &quot;queryCalls&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#timeoutThenAppliedQueryAvoidsDuplicateMutation</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;UNKNOWN-APPLIED&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot;, &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;unknown-result&quot;,
+  &quot;given&quot; : &quot;库存读取超时，状态查询返回 APPLIED&quot;,
+  &quot;expected&quot; : &quot;任务成功且修改接口调用总数为 1&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;mutationCalls&quot; : 1,
+    &quot;queryCalls&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;timeoutThenAppliedQueryAvoidsDuplicateMutation&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:32.263Z&quot;
+}</pre></details></article><article class="case" id="case-unknown-not-found"><div class="case-head"><strong>UNKNOWN-NOT-FOUND</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>unknown-result</span><span>前置条件</span><span>库存读取超时，查询确认 NOT_FOUND，随后重试成功</span><span>期望</span><span>确认未执行后沿用原请求号重试</span><span>实际结果</span><pre>{
+  &quot;retryDelayMillis&quot; : 1064,
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;sameRequestBody&quot; : true
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#notFoundQueryAllowsRetryWithSameRequestId</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;UNKNOWN-NOT-FOUND&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot;, &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;unknown-result&quot;,
+  &quot;given&quot; : &quot;库存读取超时，查询确认 NOT_FOUND，随后重试成功&quot;,
+  &quot;expected&quot; : &quot;确认未执行后沿用原请求号重试&quot;,
+  &quot;actual&quot; : {
+    &quot;retryDelayMillis&quot; : 1064,
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;sameRequestBody&quot; : true
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;notFoundQueryAllowsRetryWithSameRequestId&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:32.482Z&quot;
+}</pre></details></article><article class="case" id="case-unknown-processing"><div class="case-head"><strong>UNKNOWN-PROCESSING</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>unknown-result</span><span>前置条件</span><span>库存返回 202，第一次查询 PROCESSING，第二次查询 APPLIED</span><span>期望</span><span>只重复查询且不重复修改</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;mutationCalls&quot; : 1,
+  &quot;queryCalls&quot; : 2
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#processingStateSchedulesAnotherQuery</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;UNKNOWN-PROCESSING&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot; ],
+  &quot;scenario&quot; : &quot;unknown-result&quot;,
+  &quot;given&quot; : &quot;库存返回 202，第一次查询 PROCESSING，第二次查询 APPLIED&quot;,
+  &quot;expected&quot; : &quot;只重复查询且不重复修改&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;mutationCalls&quot; : 1,
+    &quot;queryCalls&quot; : 2
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;processingStateSchedulesAnotherQuery&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:31.377Z&quot;
+}</pre></details></article><article class="case" id="case-unknown-query-unavailable"><div class="case-head"><strong>UNKNOWN-QUERY-UNAVAILABLE</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>unknown-result</span><span>前置条件</span><span>修改结果未知且查询接口连续三次不可用</span><span>期望</span><span>进入 SUSPENDED 且修改接口不重复调用</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUSPENDED&quot;,
+  &quot;mutationCalls&quot; : 1,
+  &quot;queryCalls&quot; : 3
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#unavailableQuerySuspendsTask</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;UNKNOWN-QUERY-UNAVAILABLE&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot;, &quot;R-ALERT&quot; ],
+  &quot;scenario&quot; : &quot;unknown-result&quot;,
+  &quot;given&quot; : &quot;修改结果未知且查询接口连续三次不可用&quot;,
+  &quot;expected&quot; : &quot;进入 SUSPENDED 且修改接口不重复调用&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUSPENDED&quot;,
+    &quot;mutationCalls&quot; : 1,
+    &quot;queryCalls&quot; : 3
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;unavailableQuerySuspendsTask&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:30.709Z&quot;
+}</pre></details></article><article class="case" id="case-unknown-rejected"><div class="case-head"><strong>UNKNOWN-REJECTED</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>unknown-result</span><span>前置条件</span><span>库存调用结果未知，查询返回 REJECTED</span><span>期望</span><span>禁止修改重试并更新订单为库存失败</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;COMPENSATED&quot;,
+  &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;,
+  &quot;mutationCalls&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#rejectedQueryTriggersCompensation</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;UNKNOWN-REJECTED&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RESULT-QUERY&quot;, &quot;R-COMPENSATION&quot; ],
+  &quot;scenario&quot; : &quot;unknown-result&quot;,
+  &quot;given&quot; : &quot;库存调用结果未知，查询返回 REJECTED&quot;,
+  &quot;expected&quot; : &quot;禁止修改重试并更新订单为库存失败&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;COMPENSATED&quot;,
+    &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;,
+    &quot;mutationCalls&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;rejectedQueryTriggersCompensation&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:31.155Z&quot;
+}</pre></details></article><h3>条件化重试与补偿</h3><article class="case" id="case-compensate-failure"><div class="case-head"><strong>COMPENSATE-FAILURE</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>订单补偿端口连续三次失败</span><span>期望</span><span>有限重试后进入 COMPENSATION_FAILED</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;COMPENSATION_FAILED&quot;,
+  &quot;compensationAttempts&quot; : 3
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#compensationFailureIsBounded</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;COMPENSATE-FAILURE&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-COMPENSATION&quot;, &quot;R-ALERT&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;订单补偿端口连续三次失败&quot;,
+  &quot;expected&quot; : &quot;有限重试后进入 COMPENSATION_FAILED&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;COMPENSATION_FAILED&quot;,
+    &quot;compensationAttempts&quot; : 3
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;compensationFailureIsBounded&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:31.814Z&quot;
+}</pre></details></article><article class="case" id="case-compensate-idempotent"><div class="case-head"><strong>COMPENSATE-IDEMPOTENT</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>同一库存任务重复调用订单补偿</span><span>期望</span><span>两次返回成功且订单只发生一次状态迁移</span><span>实际结果</span><pre>{
+  &quot;first&quot; : true,
+  &quot;second&quot; : true,
+  &quot;orderVersion&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#compensationIsIdempotent</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;COMPENSATE-IDEMPOTENT&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-COMPENSATION&quot;, &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;同一库存任务重复调用订单补偿&quot;,
+  &quot;expected&quot; : &quot;两次返回成功且订单只发生一次状态迁移&quot;,
+  &quot;actual&quot; : {
+    &quot;first&quot; : true,
+    &quot;second&quot; : true,
+    &quot;orderVersion&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;compensationIsIdempotent&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.345Z&quot;
+}</pre></details></article><article class="case" id="case-compensate-inventory"><div class="case-head"><strong>COMPENSATE-INVENTORY</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>库存明确返回 SKU_NOT_FOUND</span><span>期望</span><span>订单状态通过幂等补偿端口更新为 INVENTORY_FAILED</span><span>实际结果</span><pre>{
+  &quot;taskStatus&quot; : &quot;COMPENSATED&quot;,
+  &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#inventorySkuMissingUpdatesOrderState</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;COMPENSATE-INVENTORY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-COMPENSATION&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;库存明确返回 SKU_NOT_FOUND&quot;,
+  &quot;expected&quot; : &quot;订单状态通过幂等补偿端口更新为 INVENTORY_FAILED&quot;,
+  &quot;actual&quot; : {
+    &quot;taskStatus&quot; : &quot;COMPENSATED&quot;,
+    &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;inventorySkuMissingUpdatesOrderState&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:30.266Z&quot;
+}</pre></details></article><article class="case" id="case-crm-auth-failure"><div class="case-head"><strong>CRM-AUTH-FAILURE</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>crm</span><span>前置条件</span><span>CRM 返回 401</span><span>期望</span><span>任务暂停、供应商操作暂停且无重试</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;SUSPENDED&quot;,
+  &quot;paused&quot; : true
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#crmAuthenticationFailurePausesOperation</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;CRM-AUTH-FAILURE&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-ALERT&quot;, &quot;R-NO-USELESS-RETRY&quot; ],
+  &quot;scenario&quot; : &quot;crm&quot;,
+  &quot;given&quot; : &quot;CRM 返回 401&quot;,
+  &quot;expected&quot; : &quot;任务暂停、供应商操作暂停且无重试&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;SUSPENDED&quot;,
+    &quot;paused&quot; : true
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;crmAuthenticationFailurePausesOperation&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:32.914Z&quot;
+}</pre></details></article><article class="case" id="case-http-429-retry-after"><div class="case-head"><strong>HTTP-429-RETRY-AFTER</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>retry</span><span>前置条件</span><span>广告供应商返回 429 和 Retry-After=120</span><span>期望</span><span>等待时间受本地 60 秒上限约束</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;RETRY_WAIT&quot;,
+  &quot;delaySeconds&quot; : 60
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#retryAfterIsCapped</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;HTTP-429-RETRY-AFTER&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RETRY&quot;, &quot;R-RATE-LIMIT&quot; ],
+  &quot;scenario&quot; : &quot;retry&quot;,
+  &quot;given&quot; : &quot;广告供应商返回 429 和 Retry-After=120&quot;,
+  &quot;expected&quot; : &quot;等待时间受本地 60 秒上限约束&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;RETRY_WAIT&quot;,
+    &quot;delaySeconds&quot; : 60
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;retryAfterIsCapped&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:30.928Z&quot;
+}</pre></details></article><article class="case" id="case-retry-exhausted-ad"><div class="case-head"><strong>RETRY-EXHAUSTED-AD</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>ad</span><span>前置条件</span><span>广告供应商连续五次返回 503</span><span>期望</span><span>进入 RETRY_EXHAUSTED 并保留任务</span><span>实际结果</span><pre>{
+  &quot;status&quot; : &quot;RETRY_EXHAUSTED&quot;,
+  &quot;attemptCount&quot; : 5
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#adRetriesAreBounded</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;RETRY-EXHAUSTED-AD&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RETRY&quot;, &quot;R-BULK-REPLAY&quot; ],
+  &quot;scenario&quot; : &quot;ad&quot;,
+  &quot;given&quot; : &quot;广告供应商连续五次返回 503&quot;,
+  &quot;expected&quot; : &quot;进入 RETRY_EXHAUSTED 并保留任务&quot;,
+  &quot;actual&quot; : {
+    &quot;status&quot; : &quot;RETRY_EXHAUSTED&quot;,
+    &quot;attemptCount&quot; : 5
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;adRetriesAreBounded&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:32.038Z&quot;
+}</pre></details></article><article class="case" id="case-retry-permanent-zero"><div class="case-head"><strong>RETRY-PERMANENT-ZERO</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>inventory</span><span>前置条件</span><span>库存明确返回 INSUFFICIENT_STOCK</span><span>期望</span><span>不重试修改接口并更新订单为 INVENTORY_FAILED</span><span>实际结果</span><pre>{
+  &quot;taskStatus&quot; : &quot;COMPENSATED&quot;,
+  &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;,
+  &quot;mutationCalls&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#permanentInventoryFailureCompensatesWithoutRetry</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;RETRY-PERMANENT-ZERO&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-PERMANENT-FAILURE&quot;, &quot;R-COMPENSATION&quot; ],
+  &quot;scenario&quot; : &quot;inventory&quot;,
+  &quot;given&quot; : &quot;库存明确返回 INSUFFICIENT_STOCK&quot;,
+  &quot;expected&quot; : &quot;不重试修改接口并更新订单为 INVENTORY_FAILED&quot;,
+  &quot;actual&quot; : {
+    &quot;taskStatus&quot; : &quot;COMPENSATED&quot;,
+    &quot;orderStatus&quot; : &quot;INVENTORY_FAILED&quot;,
+    &quot;mutationCalls&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;permanentInventoryFailureCompensatesWithoutRetry&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:30.482Z&quot;
+}</pre></details></article><article class="case" id="case-retry-transient-then-success"><div class="case-head"><strong>RETRY-TRANSIENT-THEN-SUCCESS</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>retry</span><span>前置条件</span><span>广告供应商先返回 503，随后成功</span><span>期望</span><span>按确定退避时间执行第二次调用并成功</span><span>实际结果</span><pre>{
+  &quot;retryDelayMillis&quot; : 1177,
+  &quot;status&quot; : &quot;SUCCEEDED&quot;,
+  &quot;attemptCount&quot; : 2
+}</pre><span>执行位置</span><code>com.rcjabin.notification.application.DeliveryEngineVerificationTest#transientFailureRetriesThenSucceeds</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;RETRY-TRANSIENT-THEN-SUCCESS&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-RETRY&quot; ],
+  &quot;scenario&quot; : &quot;retry&quot;,
+  &quot;given&quot; : &quot;广告供应商先返回 503，随后成功&quot;,
+  &quot;expected&quot; : &quot;按确定退避时间执行第二次调用并成功&quot;,
+  &quot;actual&quot; : {
+    &quot;retryDelayMillis&quot; : 1177,
+    &quot;status&quot; : &quot;SUCCEEDED&quot;,
+    &quot;attemptCount&quot; : 2
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;transientFailureRetriesThenSucceeds&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.130Z&quot;
+}</pre></details></article><h3>调度、恢复与治理</h3><article class="case" id="case-governance-bulk-replay"><div class="case-head"><strong>GOVERNANCE-BULK-REPLAY</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>governance</span><span>前置条件</span><span>三个广告失败任务在故障修复后批量重放</span><span>期望</span><span>全部进入 RETRY_WAIT，幂等键不变并记录批次号</span><span>实际结果</span><pre>{
+  &quot;replayed&quot; : 3,
+  &quot;retryWaitCount&quot; : 3,
+  &quot;idempotencyKeyCount&quot; : 3,
+  &quot;signals&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#bulkReplayReschedulesMatchingTasks</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;GOVERNANCE-BULK-REPLAY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-BULK-REPLAY&quot;, &quot;R-IDEMPOTENCY&quot; ],
+  &quot;scenario&quot; : &quot;governance&quot;,
+  &quot;given&quot; : &quot;三个广告失败任务在故障修复后批量重放&quot;,
+  &quot;expected&quot; : &quot;全部进入 RETRY_WAIT，幂等键不变并记录批次号&quot;,
+  &quot;actual&quot; : {
+    &quot;replayed&quot; : 3,
+    &quot;retryWaitCount&quot; : 3,
+    &quot;idempotencyKeyCount&quot; : 3,
+    &quot;signals&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;bulkReplayReschedulesMatchingTasks&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:26.211Z&quot;
+}</pre></details></article><article class="case" id="case-governance-pause"><div class="case-head"><strong>GOVERNANCE-PAUSE</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>governance</span><span>前置条件</span><span>同一供应商操作连续发生三次系统性失败</span><span>期望</span><span>操作暂停并只产生聚合暂停事件</span><span>实际结果</span><pre>{
+  &quot;paused&quot; : true,
+  &quot;pauseEvents&quot; : 1
+}</pre><span>执行位置</span><code>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#thresholdPausesSupplierOperation</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;GOVERNANCE-PAUSE&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-ALERT&quot;, &quot;R-GOVERNANCE&quot; ],
+  &quot;scenario&quot; : &quot;governance&quot;,
+  &quot;given&quot; : &quot;同一供应商操作连续发生三次系统性失败&quot;,
+  &quot;expected&quot; : &quot;操作暂停并只产生聚合暂停事件&quot;,
+  &quot;actual&quot; : {
+    &quot;paused&quot; : true,
+    &quot;pauseEvents&quot; : 1
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;thresholdPausesSupplierOperation&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.736Z&quot;
+}</pre></details></article><article class="case" id="case-recovery-file-h2"><div class="case-head"><strong>RECOVERY-FILE-H2</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>recovery</span><span>前置条件</span><span>文件 H2 写入待执行任务后重新创建数据源和 Repository</span><span>期望</span><span>任务保持 PENDING 并可继续读取</span><span>实际结果</span><pre>{
+  &quot;notificationId&quot; : &quot;5fe72912-1d3e-4a01-9c82-6fc5621d0c65&quot;,
+  &quot;statusAfterRestart&quot; : &quot;PENDING&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.FileRecoveryVerificationTest#fileDatabaseKeepsAcceptedTaskAcrossComponentRestart</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;RECOVERY-FILE-H2&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-PERSIST&quot;, &quot;R-RECOVERY&quot; ],
+  &quot;scenario&quot; : &quot;recovery&quot;,
+  &quot;given&quot; : &quot;文件 H2 写入待执行任务后重新创建数据源和 Repository&quot;,
+  &quot;expected&quot; : &quot;任务保持 PENDING 并可继续读取&quot;,
+  &quot;actual&quot; : {
+    &quot;notificationId&quot; : &quot;5fe72912-1d3e-4a01-9c82-6fc5621d0c65&quot;,
+    &quot;statusAfterRestart&quot; : &quot;PENDING&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.FileRecoveryVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;fileDatabaseKeepsAcceptedTaskAcrossComponentRestart&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:28.140Z&quot;
+}</pre></details></article><article class="case" id="case-schedule-batch-drain"><div class="case-head"><strong>SCHEDULE-BATCH-DRAIN</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>scheduler</span><span>前置条件</span><span>205 个到期任务，批次大小 100</span><span>期望</span><span>按 100、100、5 三批读取，无 OFFSET 且无遗漏</span><span>实际结果</span><pre>{
+  &quot;batch1&quot; : 100,
+  &quot;batch2&quot; : 100,
+  &quot;batch3&quot; : 5
+}</pre><span>执行位置</span><code>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#fixedBatchesDrainAllDueTasks</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-BATCH-DRAIN&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;205 个到期任务，批次大小 100&quot;,
+  &quot;expected&quot; : &quot;按 100、100、5 三批读取，无 OFFSET 且无遗漏&quot;,
+  &quot;actual&quot; : {
+    &quot;batch1&quot; : 100,
+    &quot;batch2&quot; : 100,
+    &quot;batch3&quot; : 5
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;fixedBatchesDrainAllDueTasks&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.730Z&quot;
+}</pre></details></article><article class="case" id="case-schedule-concurrent-claim"><div class="case-head"><strong>SCHEDULE-CONCURRENT-CLAIM</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>scheduler</span><span>前置条件</span><span>两个工作线程持有同一候选任务版本</span><span>期望</span><span>只有一个条件更新领取成功</span><span>实际结果</span><pre>{
+  &quot;firstClaim&quot; : true,
+  &quot;secondClaim&quot; : false
+}</pre><span>执行位置</span><code>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#optimisticClaimAllowsSingleOwner</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-CONCURRENT-CLAIM&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-CONCURRENCY&quot;, &quot;R-SCHEDULER&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;两个工作线程持有同一候选任务版本&quot;,
+  &quot;expected&quot; : &quot;只有一个条件更新领取成功&quot;,
+  &quot;actual&quot; : {
+    &quot;firstClaim&quot; : true,
+    &quot;secondClaim&quot; : false
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;optimisticClaimAllowsSingleOwner&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.958Z&quot;
+}</pre></details></article><article class="case" id="case-schedule-due-only"><div class="case-head"><strong>SCHEDULE-DUE-ONLY</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>scheduler</span><span>前置条件</span><span>1000 个未来任务和 3 个到期任务</span><span>期望</span><span>固定批次查询只返回到期任务并按时间和 ID 排序</span><span>实际结果</span><pre>{
+  &quot;dueCount&quot; : 3,
+  &quot;firstAction&quot; : &quot;2026-07-14T01:59:57Z&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#dueQueryDoesNotReadFutureTasks</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-DUE-ONLY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER-INDEX&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;1000 个未来任务和 3 个到期任务&quot;,
+  &quot;expected&quot; : &quot;固定批次查询只返回到期任务并按时间和 ID 排序&quot;,
+  &quot;actual&quot; : {
+    &quot;dueCount&quot; : 3,
+    &quot;firstAction&quot; : &quot;2026-07-14T01:59:57Z&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;dueQueryDoesNotReadFutureTasks&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:27.626Z&quot;
+}</pre></details></article><article class="case" id="case-schedule-index-plan"><div class="case-head"><strong>SCHEDULE-INDEX-PLAN</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>scheduler</span><span>前置条件</span><span>执行到期和最近任务 EXPLAIN</span><span>期望</span><span>两个计划均使用 idx_notification_task_next_action</span><span>实际结果</span><pre>{
+  &quot;duePlan&quot; : &quot;SELECT\n    \&quot;ID\&quot;,\n    \&quot;STATUS\&quot;,\n    \&quot;VERSION\&quot;,\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &lt;= ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &lt;= ?1\nORDER BY 4, 1\nFETCH FIRST ?2 ROWS ONLY\n/* index sorted */&quot;,
+  &quot;nextPlan&quot; : &quot;SELECT\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &gt; ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &gt; ?1\nORDER BY 1, \&quot;ID\&quot;\nFETCH FIRST ROW ONLY\n/* index sorted */&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.persistence.PersistenceVerificationTest#schedulerQueriesUseTimeIndex</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-INDEX-PLAN&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER-INDEX&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;执行到期和最近任务 EXPLAIN&quot;,
+  &quot;expected&quot; : &quot;两个计划均使用 idx_notification_task_next_action&quot;,
+  &quot;actual&quot; : {
+    &quot;duePlan&quot; : &quot;SELECT\n    \&quot;ID\&quot;,\n    \&quot;STATUS\&quot;,\n    \&quot;VERSION\&quot;,\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &lt;= ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &lt;= ?1\nORDER BY 4, 1\nFETCH FIRST ?2 ROWS ONLY\n/* index sorted */&quot;,
+    &quot;nextPlan&quot; : &quot;SELECT\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &gt; ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &gt; ?1\nORDER BY 1, \&quot;ID\&quot;\nFETCH FIRST ROW ONLY\n/* index sorted */&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;schedulerQueriesUseTimeIndex&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:26.778Z&quot;
+}</pre></details></article><h3>审计与安全</h3><article class="case" id="case-audit-redaction"><div class="case-head"><strong>AUDIT-REDACTION</strong><span class="badge PASS">PASS</span></div><div class="meta"><span>场景</span><span>audit</span><span>前置条件</span><span>请求包含 Authorization、邮箱和超长响应</span><span>期望</span><span>统一网关产生审计且敏感字段被屏蔽</span><span>实际结果</span><pre>{
+  &quot;authorization&quot; : &quot;***&quot;,
+  &quot;body&quot; : &quot;{\&quot;email\&quot;:\&quot;***\&quot;,\&quot;userId\&quot;:\&quot;U1\&quot;}&quot;
+}</pre><span>执行位置</span><code>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#gatewayAuditMasksSecretsAndPersonalData</code></div><details><summary>查看完整 Case JSON 证据</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;AUDIT-REDACTION&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-AUDIT&quot;, &quot;R-SECURITY&quot; ],
+  &quot;scenario&quot; : &quot;audit&quot;,
+  &quot;given&quot; : &quot;请求包含 Authorization、邮箱和超长响应&quot;,
+  &quot;expected&quot; : &quot;统一网关产生审计且敏感字段被屏蔽&quot;,
+  &quot;actual&quot; : {
+    &quot;authorization&quot; : &quot;***&quot;,
+    &quot;body&quot; : &quot;{\&quot;email\&quot;:\&quot;***\&quot;,\&quot;userId\&quot;:\&quot;U1\&quot;}&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;gatewayAuditMasksSecretsAndPersonalData&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:33.431Z&quot;
+}</pre></details></article></section><section class="tab-panel active" data-panel="overview"><h2>关键设计落实情况</h2><div class="panel"><ul><li>适配器负责协议转换，成功判定、失败分类、状态查询和交付策略独立注册，统一网关集中执行与审计。</li><li>稳定业务幂等键与 Payload 指纹共同约束一次真实行为；同键同载荷复用原任务，同键异载荷拒绝。</li><li>可重试故障进入确定退避；永久业务失败直接进入补偿；结果未知先查询，未确认前不重复修改。</li><li>文件 H2 保存任务，时间索引只检索到期区间，固定批次领取并通过版本条件更新避免重复执行。</li><li>高流量异常通过供应商维度聚合暂停和告警治理，修复后按条件批量重放，保留原幂等键。</li><li>统一审计屏蔽认证信息和个人字段，并保留请求摘要、响应摘要和决策事件。</li></ul></div></section><section class="tab-panel active" data-panel="overview"><h2>Corner Case</h2><div class="panel"><table><thead><tr><th>边界情况</th><th>处理与验证</th></tr></thead><tbody><tr><td>超时但供应商已成功</td><td>进入 VERIFYING，经业务请求号查询 APPLIED 后收敛成功，不重复修改（<a href="#case-unknown-applied">UNKNOWN-APPLIED</a>）</td></tr><tr><td>查询确认未执行</td><td>NOT_FOUND 后沿用原请求号重新调用（<a href="#case-unknown-not-found">UNKNOWN-NOT-FOUND</a>）</td></tr><tr><td>查询持续不可用</td><td>有限查询后 SUSPENDED 并告警，修改接口调用次数保持不变（<a href="#case-unknown-query-unavailable">UNKNOWN-QUERY-UNAVAILABLE</a>）</td></tr><tr><td>HTTP 200 携带业务失败码</td><td>策略按业务码区分临时失败与永久失败（<a href="#case-ad-200-temp-busy">AD-200-TEMP-BUSY</a>）</td></tr><tr><td>HTTP 202</td><td>仅表示供应商受理，后续状态查询确认最终结果（<a href="#case-inventory-202-accepted">INVENTORY-202-ACCEPTED</a>）</td></tr><tr><td>同一幂等键载荷变化</td><td>Payload 指纹冲突，拒绝创建第二条任务（<a href="#case-accept-duplicate-conflict">ACCEPT-DUPLICATE-CONFLICT</a>）</td></tr><tr><td>进程崩溃窗口</td><td>文件持久化恢复，并依赖状态查询确认下游事实（<a href="#case-recovery-after-downstream-success">RECOVERY-AFTER-DOWNSTREAM-SUCCESS</a>）</td></tr><tr><td>大量未来任务</td><td>组合时间索引限定到期区间，EXPLAIN 证据验证索引（<a href="#case-schedule-index-plan">SCHEDULE-INDEX-PLAN</a>）</td></tr><tr><td>并发领取</td><td>版本条件更新只允许一个执行者成功领取（<a href="#case-schedule-concurrent-claim">SCHEDULE-CONCURRENT-CLAIM</a>）</td></tr></tbody></table></div></section><section class="tab-panel" data-panel="junit"><h2>JUnit 测试套件与 Case 明细</h2><div class="panel"><p>共 7 个测试套件。表格逐项展示 Surefire XML 中的测试方法、耗时和失败详情；折叠区保留移除运行时属性后的 XML 原文。</p></div><h3>com.rcjabin.notification.api.NotificationApiVerificationTest</h3><div class="panel suite-pass"><strong>tests=1 · failures=0 · errors=0 · skipped=0 · time=1.9s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.api.NotificationApiVerificationTest</td><td>acceptedResponseUsesStandardAsyncSemantics</td><td>0.249s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.api.NotificationApiVerificationTest&quot; time=&quot;1.9&quot; tests=&quot;1&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;acceptedResponseUsesStandardAsyncSemantics&quot; classname=&quot;com.rcjabin.notification.api.NotificationApiVerificationTest&quot; time=&quot;0.249&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.application.DeliveryEngineVerificationTest</h3><div class="panel suite-pass"><strong>tests=15 · failures=0 · errors=0 · skipped=0 · time=3.297s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>inventorySkuMissingUpdatesOrderState</td><td>0.217s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>permanentInventoryFailureCompensatesWithoutRetry</td><td>0.216s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>unavailableQuerySuspendsTask</td><td>0.227s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>retryAfterIsCapped</td><td>0.218s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>rejectedQueryTriggersCompensation</td><td>0.226s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>processingStateSchedulesAnotherQuery</td><td>0.222s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>inventoryAppliedSucceeds</td><td>0.216s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>compensationFailureIsBounded</td><td>0.218s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>adRetriesAreBounded</td><td>0.224s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>timeoutThenAppliedQueryAvoidsDuplicateMutation</td><td>0.223s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>notFoundQueryAllowsRetryWithSameRequestId</td><td>0.218s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>crashWindowConvergesByStatusQuery</td><td>0.216s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>crmAuthenticationFailurePausesOperation</td><td>0.216s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>transientFailureRetriesThenSucceeds</td><td>0.217s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.application.DeliveryEngineVerificationTest</td><td>compensationIsIdempotent</td><td>0.214s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;3.297&quot; tests=&quot;15&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;inventorySkuMissingUpdatesOrderState&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.217&quot;/&gt;
+  &lt;testcase name=&quot;permanentInventoryFailureCompensatesWithoutRetry&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.216&quot;/&gt;
+  &lt;testcase name=&quot;unavailableQuerySuspendsTask&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.227&quot;/&gt;
+  &lt;testcase name=&quot;retryAfterIsCapped&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.218&quot;/&gt;
+  &lt;testcase name=&quot;rejectedQueryTriggersCompensation&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.226&quot;/&gt;
+  &lt;testcase name=&quot;processingStateSchedulesAnotherQuery&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.222&quot;/&gt;
+  &lt;testcase name=&quot;inventoryAppliedSucceeds&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.216&quot;/&gt;
+  &lt;testcase name=&quot;compensationFailureIsBounded&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.218&quot;/&gt;
+  &lt;testcase name=&quot;adRetriesAreBounded&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.224&quot;/&gt;
+  &lt;testcase name=&quot;timeoutThenAppliedQueryAvoidsDuplicateMutation&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.223&quot;/&gt;
+  &lt;testcase name=&quot;notFoundQueryAllowsRetryWithSameRequestId&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.218&quot;/&gt;
+  &lt;testcase name=&quot;crashWindowConvergesByStatusQuery&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.216&quot;/&gt;
+  &lt;testcase name=&quot;crmAuthenticationFailurePausesOperation&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.216&quot;/&gt;
+  &lt;testcase name=&quot;transientFailureRetriesThenSucceeds&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.217&quot;/&gt;
+  &lt;testcase name=&quot;compensationIsIdempotent&quot; classname=&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest&quot; time=&quot;0.214&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest</h3><div class="panel suite-pass"><strong>tests=4 · failures=0 · errors=0 · skipped=0 · time=0.084s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest</td><td>adDemoUsesRealLocalHttpCall</td><td>0.073s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest</td><td>crmDemoUsesRealPatchCall</td><td>0.005s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest</td><td>gatewayAuditMasksSecretsAndPersonalData</td><td>0.002s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest</td><td>inventoryDemoUsesRealFormCall</td><td>0.004s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot; time=&quot;0.084&quot; tests=&quot;4&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;adDemoUsesRealLocalHttpCall&quot; classname=&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot; time=&quot;0.073&quot;/&gt;
+  &lt;testcase name=&quot;crmDemoUsesRealPatchCall&quot; classname=&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot; time=&quot;0.005&quot;/&gt;
+  &lt;testcase name=&quot;gatewayAuditMasksSecretsAndPersonalData&quot; classname=&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot; time=&quot;0.002&quot;/&gt;
+  &lt;testcase name=&quot;inventoryDemoUsesRealFormCall&quot; classname=&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest&quot; time=&quot;0.004&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.persistence.FileRecoveryVerificationTest</h3><div class="panel suite-pass"><strong>tests=1 · failures=0 · errors=0 · skipped=0 · time=0.077s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.persistence.FileRecoveryVerificationTest</td><td>fileDatabaseKeepsAcceptedTaskAcrossComponentRestart</td><td>0.077s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.persistence.FileRecoveryVerificationTest&quot; time=&quot;0.077&quot; tests=&quot;1&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;fileDatabaseKeepsAcceptedTaskAcrossComponentRestart&quot; classname=&quot;com.rcjabin.notification.persistence.FileRecoveryVerificationTest&quot; time=&quot;0.077&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.persistence.PersistenceVerificationTest</h3><div class="panel suite-pass"><strong>tests=6 · failures=0 · errors=0 · skipped=0 · time=1.838s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>duplicateSamePayloadReturnsOriginalTask</td><td>0.344s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>schedulerQueriesUseTimeIndex</td><td>0.215s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>concurrentDuplicateCreatesOneTask</td><td>0.209s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>dueQueryDoesNotReadFutureTasks</td><td>0.638s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>duplicateDifferentPayloadConflicts</td><td>0.215s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.persistence.PersistenceVerificationTest</td><td>acceptsAndPersistsValidTask</td><td>0.214s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;1.838&quot; tests=&quot;6&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;duplicateSamePayloadReturnsOriginalTask&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.344&quot;/&gt;
+  &lt;testcase name=&quot;schedulerQueriesUseTimeIndex&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.215&quot;/&gt;
+  &lt;testcase name=&quot;concurrentDuplicateCreatesOneTask&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.209&quot;/&gt;
+  &lt;testcase name=&quot;dueQueryDoesNotReadFutureTasks&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.638&quot;/&gt;
+  &lt;testcase name=&quot;duplicateDifferentPayloadConflicts&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.215&quot;/&gt;
+  &lt;testcase name=&quot;acceptsAndPersistsValidTask&quot; classname=&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot; time=&quot;0.214&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</h3><div class="panel suite-pass"><strong>tests=7 · failures=0 · errors=0 · skipped=0 · time=0.065s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>malformedBodyIsProtocolError</td><td>0.037s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>inventoryAcceptedRequiresQuery</td><td>0.01s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>adInvalidClickIsPermanent</td><td>0.002s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>registryRejectsAdapterWithoutQueryContract</td><td>0.003s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>adBusinessCodeCanFailWithinHttp200</td><td>0.001s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>adSuccessAndMapping</td><td>0.004s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.provider.ProviderStrategyVerificationTest</td><td>crmAlreadyInStatusIsSuccess</td><td>0.004s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.065&quot; tests=&quot;7&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;malformedBodyIsProtocolError&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.037&quot;/&gt;
+  &lt;testcase name=&quot;inventoryAcceptedRequiresQuery&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.01&quot;/&gt;
+  &lt;testcase name=&quot;adInvalidClickIsPermanent&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.002&quot;/&gt;
+  &lt;testcase name=&quot;registryRejectsAdapterWithoutQueryContract&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.003&quot;/&gt;
+  &lt;testcase name=&quot;adBusinessCodeCanFailWithinHttp200&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.001&quot;/&gt;
+  &lt;testcase name=&quot;adSuccessAndMapping&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.004&quot;/&gt;
+  &lt;testcase name=&quot;crmAlreadyInStatusIsSuccess&quot; classname=&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest&quot; time=&quot;0.004&quot;/&gt;
+&lt;/testsuite&gt;</pre></details><h3>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest</h3><div class="panel suite-pass"><strong>tests=4 · failures=0 · errors=0 · skipped=0 · time=1.149s</strong></div><div class="scroll"><table><thead><tr><th>测试类</th><th>测试方法</th><th>耗时</th><th>状态</th><th>失败或跳过信息</th></tr></thead><tbody><tr><td>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest</td><td>fixedBatchesDrainAllDueTasks</td><td>0.667s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest</td><td>thresholdPausesSupplierOperation</td><td>0.006s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest</td><td>optimisticClaimAllowsSingleOwner</td><td>0.222s</td><td class="PASS">PASS</td><td><pre></pre></td></tr><tr><td>com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest</td><td>bulkReplayReschedulesMatchingTasks</td><td>0.252s</td><td class="PASS">PASS</td><td><pre></pre></td></tr></tbody></table></div><details><summary>查看测试套件 XML</summary><pre class="raw">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;testsuite xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:noNamespaceSchemaLocation=&quot;https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd&quot; name=&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot; time=&quot;1.149&quot; tests=&quot;4&quot; errors=&quot;0&quot; skipped=&quot;0&quot; failures=&quot;0&quot;&gt;
+  &lt;properties omitted=&quot;运行环境已汇总到环境分页&quot;/&gt;
+  &lt;testcase name=&quot;fixedBatchesDrainAllDueTasks&quot; classname=&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot; time=&quot;0.667&quot;/&gt;
+  &lt;testcase name=&quot;thresholdPausesSupplierOperation&quot; classname=&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot; time=&quot;0.006&quot;/&gt;
+  &lt;testcase name=&quot;optimisticClaimAllowsSingleOwner&quot; classname=&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot; time=&quot;0.222&quot;/&gt;
+  &lt;testcase name=&quot;bulkReplayReschedulesMatchingTasks&quot; classname=&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot; time=&quot;0.252&quot;/&gt;
+&lt;/testsuite&gt;</pre></details></section><section class="tab-panel" data-panel="audit"><h2>供应商外呼审计</h2><div class="panel"><p>统一网关记录全部 Demo 外呼。认证 Header 已脱敏，请求与响应摘要可用于关联分析。</p></div><div class="scroll"><table><thead><tr><th>时间</th><th>供应商</th><th>操作</th><th>Method</th><th>HTTP</th><th>耗时</th><th>请求摘要</th><th>结果未知</th></tr></thead><tbody><tr><td>2026-07-14T11:45:33.422Z</td><td>ad-demo</td><td>registerConversion</td><td>POST</td><td>200</td><td>51ms</td><td><code>092fba42ea53b4c1e9db6b06a17fe26c215ebeb3f00ff7b1cececdae9c34e049</code></td><td>false</td></tr><tr><td>2026-07-14T11:45:33.428Z</td><td>crm-demo</td><td>updateContactStatus</td><td>PATCH</td><td>200</td><td>1ms</td><td><code>1e124a7d77f32c5632aa34e4a36d09a2d53aa7b60f56ac844cfb4f88660025e6</code></td><td>false</td></tr><tr><td>2026-07-14T11:45:33.434Z</td><td>inventory-demo</td><td>decreaseStock</td><td>POST</td><td>200</td><td>1ms</td><td><code>af35f855b128ad910cf3bc3c4f721c55d93ec34172e69111b003ba2aa3d65fcd</code></td><td>false</td></tr></tbody></table></div><details open><summary>查看完整脱敏审计 JSONL</summary><pre class="raw">{&quot;timestamp&quot;:&quot;2026-07-14T11:45:33.422Z&quot;,&quot;event&quot;:&quot;external_api_attempt&quot;,&quot;notificationId&quot;:&quot;task-1&quot;,&quot;scene&quot;:&quot;USER_REGISTERED_FROM_AD&quot;,&quot;vendor&quot;:&quot;ad-demo&quot;,&quot;operation&quot;:&quot;registerConversion&quot;,&quot;endpointId&quot;:&quot;ad-demo.registerConversion&quot;,&quot;httpMethod&quot;:&quot;POST&quot;,&quot;attempt&quot;:1,&quot;durationMs&quot;:51,&quot;httpStatus&quot;:200,&quot;requestHeaders&quot;:{&quot;X-Api-Key&quot;:&quot;***&quot;,&quot;Idempotency-Key&quot;:&quot;request-1&quot;,&quot;Content-Type&quot;:&quot;application/json&quot;},&quot;requestBody&quot;:&quot;{\&quot;click_id\&quot;:\&quot;C1\&quot;,\&quot;user_ref\&quot;:\&quot;U1\&quot;,\&quot;registered_at\&quot;:1}&quot;,&quot;requestDigest&quot;:&quot;092fba42ea53b4c1e9db6b06a17fe26c215ebeb3f00ff7b1cececdae9c34e049&quot;,&quot;responseBody&quot;:&quot;{\&quot;code\&quot;:0}&quot;,&quot;errorType&quot;:null,&quot;outcomeUnknown&quot;:false}
+{&quot;timestamp&quot;:&quot;2026-07-14T11:45:33.428Z&quot;,&quot;event&quot;:&quot;external_api_attempt&quot;,&quot;notificationId&quot;:&quot;task-1&quot;,&quot;scene&quot;:&quot;SUBSCRIPTION_PAID&quot;,&quot;vendor&quot;:&quot;crm-demo&quot;,&quot;operation&quot;:&quot;updateContactStatus&quot;,&quot;endpointId&quot;:&quot;crm-demo.updateContactStatus&quot;,&quot;httpMethod&quot;:&quot;PATCH&quot;,&quot;attempt&quot;:1,&quot;durationMs&quot;:1,&quot;httpStatus&quot;:200,&quot;requestHeaders&quot;:{&quot;Authorization&quot;:&quot;***&quot;,&quot;X-Request-Id&quot;:&quot;request-1&quot;,&quot;Content-Type&quot;:&quot;application/json&quot;},&quot;requestBody&quot;:&quot;{\&quot;status\&quot;:\&quot;PAID_SUBSCRIBER\&quot;,\&quot;subscriptionNo\&quot;:\&quot;S1\&quot;}&quot;,&quot;requestDigest&quot;:&quot;1e124a7d77f32c5632aa34e4a36d09a2d53aa7b60f56ac844cfb4f88660025e6&quot;,&quot;responseBody&quot;:&quot;{\&quot;success\&quot;:true}&quot;,&quot;errorType&quot;:null,&quot;outcomeUnknown&quot;:false}
+{&quot;timestamp&quot;:&quot;2026-07-14T11:45:33.434Z&quot;,&quot;event&quot;:&quot;external_api_attempt&quot;,&quot;notificationId&quot;:&quot;task-1&quot;,&quot;scene&quot;:&quot;PURCHASE_INVENTORY&quot;,&quot;vendor&quot;:&quot;inventory-demo&quot;,&quot;operation&quot;:&quot;decreaseStock&quot;,&quot;endpointId&quot;:&quot;inventory-demo.decreaseStock&quot;,&quot;httpMethod&quot;:&quot;POST&quot;,&quot;attempt&quot;:1,&quot;durationMs&quot;:1,&quot;httpStatus&quot;:200,&quot;requestHeaders&quot;:{&quot;X-Signature&quot;:&quot;***&quot;,&quot;Content-Type&quot;:&quot;application/x-www-form-urlencoded&quot;},&quot;requestBody&quot;:&quot;request_no=request-1&amp;sku=SKU-1&amp;delta=-2&quot;,&quot;requestDigest&quot;:&quot;af35f855b128ad910cf3bc3c4f721c55d93ec34172e69111b003ba2aa3d65fcd&quot;,&quot;responseBody&quot;:&quot;{\&quot;result\&quot;:\&quot;APPLIED\&quot;}&quot;,&quot;errorType&quot;:null,&quot;outcomeUnknown&quot;:false}
+</pre></details></section><section class="tab-panel" data-panel="sql"><h2>SQL 执行计划与调度验证</h2><div class="panel"><ul><li>到期查询使用 <code>next_action_at &lt;= ?</code>，只进入到期索引区间。</li><li>最近任务查询使用 <code>next_action_at &gt; ?</code>，用于计算自适应唤醒时间。</li><li>两个计划均需要出现 <code>IDX_NOTIFICATION_TASK_NEXT_ACTION</code> 和 <code>index sorted</code>。</li><li>容量 Case 验证 1000 个未来任务不会混入 3 个到期任务，205 个到期任务按 100、100、5 排空。</li></ul></div><h3>H2 EXPLAIN 原始输出</h3><pre class="raw">DUE QUERY
+SELECT
+    &quot;ID&quot;,
+    &quot;STATUS&quot;,
+    &quot;VERSION&quot;,
+    &quot;NEXT_ACTION_AT&quot;
+FROM &quot;PUBLIC&quot;.&quot;NOTIFICATION_TASK&quot;
+    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &lt;= ?1 */
+WHERE &quot;NEXT_ACTION_AT&quot; &lt;= ?1
+ORDER BY 4, 1
+FETCH FIRST ?2 ROWS ONLY
+/* index sorted */
+
+NEXT QUERY
+SELECT
+    &quot;NEXT_ACTION_AT&quot;
+FROM &quot;PUBLIC&quot;.&quot;NOTIFICATION_TASK&quot;
+    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &gt; ?1 */
+WHERE &quot;NEXT_ACTION_AT&quot; &gt; ?1
+ORDER BY 1, &quot;ID&quot;
+FETCH FIRST ROW ONLY
+/* index sorted */
+</pre><h3>相关 Case 原始证据</h3><details><summary>SCHEDULE-DUE-ONLY</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-DUE-ONLY&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER-INDEX&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;1000 个未来任务和 3 个到期任务&quot;,
+  &quot;expected&quot; : &quot;固定批次查询只返回到期任务并按时间和 ID 排序&quot;,
+  &quot;actual&quot; : {
+    &quot;dueCount&quot; : 3,
+    &quot;firstAction&quot; : &quot;2026-07-14T01:59:57Z&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;dueQueryDoesNotReadFutureTasks&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:27.626Z&quot;
+}</pre></details><details><summary>SCHEDULE-INDEX-PLAN</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-INDEX-PLAN&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER-INDEX&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;执行到期和最近任务 EXPLAIN&quot;,
+  &quot;expected&quot; : &quot;两个计划均使用 idx_notification_task_next_action&quot;,
+  &quot;actual&quot; : {
+    &quot;duePlan&quot; : &quot;SELECT\n    \&quot;ID\&quot;,\n    \&quot;STATUS\&quot;,\n    \&quot;VERSION\&quot;,\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &lt;= ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &lt;= ?1\nORDER BY 4, 1\nFETCH FIRST ?2 ROWS ONLY\n/* index sorted */&quot;,
+    &quot;nextPlan&quot; : &quot;SELECT\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &gt; ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &gt; ?1\nORDER BY 1, \&quot;ID\&quot;\nFETCH FIRST ROW ONLY\n/* index sorted */&quot;
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.persistence.PersistenceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;schedulerQueriesUseTimeIndex&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:26.778Z&quot;
+}</pre></details><details><summary>SCHEDULE-BATCH-DRAIN</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-BATCH-DRAIN&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-SCHEDULER&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;205 个到期任务，批次大小 100&quot;,
+  &quot;expected&quot; : &quot;按 100、100、5 三批读取，无 OFFSET 且无遗漏&quot;,
+  &quot;actual&quot; : {
+    &quot;batch1&quot; : 100,
+    &quot;batch2&quot; : 100,
+    &quot;batch3&quot; : 5
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;fixedBatchesDrainAllDueTasks&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.730Z&quot;
+}</pre></details><details><summary>SCHEDULE-CONCURRENT-CLAIM</summary><pre class="raw">{
+  &quot;caseId&quot; : &quot;SCHEDULE-CONCURRENT-CLAIM&quot;,
+  &quot;requirementIds&quot; : [ &quot;R-CONCURRENCY&quot;, &quot;R-SCHEDULER&quot; ],
+  &quot;scenario&quot; : &quot;scheduler&quot;,
+  &quot;given&quot; : &quot;两个工作线程持有同一候选任务版本&quot;,
+  &quot;expected&quot; : &quot;只有一个条件更新领取成功&quot;,
+  &quot;actual&quot; : {
+    &quot;firstClaim&quot; : true,
+    &quot;secondClaim&quot; : false
+  },
+  &quot;result&quot; : &quot;PASS&quot;,
+  &quot;testClass&quot; : &quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest&quot;,
+  &quot;testMethod&quot; : &quot;optimisticClaimAllowsSingleOwner&quot;,
+  &quot;recordedAt&quot; : &quot;2026-07-14T11:45:25.958Z&quot;
+}</pre></details></section><section class="tab-panel" data-panel="evidence"><h2>持久化证据与运行环境</h2><div class="panel"><ul><li><code>evidence/case-catalog.json</code>：必测 Case 声明</li><li><code>evidence/cases/*.json</code>：逐 Case 原始结果</li><li><code>evidence/case-results.jsonl</code>：稳定排序的汇总结果</li><li><code>evidence/sql-explain.txt</code>：调度 SQL 执行计划</li><li><code>evidence/audit-events.jsonl</code>：统一网关审计样例</li><li><code>junit/TEST-*.xml</code>：标准测试报告</li><li><code>evidence/artifact-manifest.sha256</code>：报告与证据完整性摘要</li></ul></div><h3>执行环境</h3><pre>{
+  &quot;generatedAt&quot; : &quot;2026-07-14T11:45:35.663Z&quot;,
+  &quot;javaVersion&quot; : &quot;1.8.0_352&quot;,
+  &quot;javaVendor&quot; : &quot;Amazon.com Inc.&quot;,
+  &quot;osName&quot; : &quot;Mac OS X&quot;,
+  &quot;osVersion&quot; : &quot;26.5&quot;,
+  &quot;osArch&quot; : &quot;aarch64&quot;,
+  &quot;fileEncoding&quot; : &quot;UTF-8&quot;,
+  &quot;timezone&quot; : &quot;Asia/Shanghai&quot;,
+  &quot;workingDirectory&quot; : &quot;/Users/jabin/workspace/java_workspace/rc_jabin&quot;,
+  &quot;project&quot; : &quot;com.rcjabin:api-notification-service:1.0.0-SNAPSHOT&quot;,
+  &quot;javaTarget&quot; : &quot;1.8&quot;,
+  &quot;springBootVersion&quot; : &quot;2.7.18&quot;,
+  &quot;mavenVersion&quot; : &quot;exit=0\nApache Maven 3.9.1 (2e178502fcdbffc201671fb2537d0cb4b4cc58f8)\nMaven home: /Users/jabin/maven/apache-maven-3.9.1\nJava version: 1.8.0_352, vendor: Amazon.com Inc., runtime: /Users/jabin/Library/Java/JavaVirtualMachines/corretto-1.8.0_352/Contents/Home/jre\nDefault locale: zh_CN, platform encoding: UTF-8\nOS name: \&quot;mac os x\&quot;, version: \&quot;26.5\&quot;, arch: \&quot;aarch64\&quot;, family: \&quot;mac\&quot;&quot;,
+  &quot;testEvidence&quot; : &quot;JUnit 断言与固定响应脚本&quot;
+}</pre><h3>证据文件完整性</h3><div class="scroll"><table><thead><tr><th>文件</th><th>大小（bytes）</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>evidence/audit-events.jsonl</code></td><td>1848</td><td><code>32c4a06d7da20cd1118358ac30e43efc0651bbbead6803f02a6371b54e7e942b</code></td></tr><tr><td><code>evidence/case-catalog.json</code></td><td>3496</td><td><code>064558c91588856aa0f368f0b3ad637870bcdddd7d8091fac5112c18996eb72b</code></td></tr><tr><td><code>evidence/case-results.jsonl</code></td><td>20821</td><td><code>d864899f601aea751e02b0338baf8b0fc1dd98860ff40b489652647c06ab2e29</code></td></tr><tr><td><code>evidence/cases/ACCEPT-CONCURRENT.json</code></td><td>510</td><td><code>62fdc06c6b9d996a24cd42618b953b0492d05edc78e00fed1ccfe2426b9f5c1a</code></td></tr><tr><td><code>evidence/cases/ACCEPT-DUPLICATE-CONFLICT.json</code></td><td>525</td><td><code>f8c474e6c4e228fb5e9baecd3d940688df90318f1308b5a981312631e286e54c</code></td></tr><tr><td><code>evidence/cases/ACCEPT-DUPLICATE-SAME.json</code></td><td>518</td><td><code>7e75d611801b65a3fc27deb17a4f174065ec95a11aa86ae56a91a43dc5a6a6f7</code></td></tr><tr><td><code>evidence/cases/ACCEPT-VALID.json</code></td><td>533</td><td><code>a586a3d8e6b43d62f8ee6059ea9d27bbe147bdcbed016867ca331df4d6553e6f</code></td></tr><tr><td><code>evidence/cases/AD-200-CODE-0.json</code></td><td>548</td><td><code>fdf4a66a645d2f742f610b72a6309b88b123ce46b5599ea3be3e0a50aa8f81a3</code></td></tr><tr><td><code>evidence/cases/AD-200-INVALID-CLICK.json</code></td><td>456</td><td><code>301bd5b8bb72f94235ca013b8ce76032e581c0689c79216b08a955357615eb7f</code></td></tr><tr><td><code>evidence/cases/AD-200-TEMP-BUSY.json</code></td><td>509</td><td><code>6443f8a837ad7100baaa1a101b69498a837a952369dd1b8841e6461929580541</code></td></tr><tr><td><code>evidence/cases/AD-HTTP-DEMO.json</code></td><td>615</td><td><code>21ece92be723094a5c0deb48256a154945aa957949abaf9539232e89f743033d</code></td></tr><tr><td><code>evidence/cases/API-202-ACCEPTED.json</code></td><td>782</td><td><code>8e32d05129c9b89e7b2e48fdcd448e332b428af72e183f148de8130dcda7f3c9</code></td></tr><tr><td><code>evidence/cases/AUDIT-REDACTION.json</code></td><td>552</td><td><code>4e31df8b7fb40f472f03fafbedfede6bccd2a397eacc2ee4c801e8dac63ee5fd</code></td></tr><tr><td><code>evidence/cases/COMPENSATE-FAILURE.json</code></td><td>522</td><td><code>d3cd496d18e7d74ab21190a708db70ae996d07dd448f6e2de93d0b7d48195a2f</code></td></tr><tr><td><code>evidence/cases/COMPENSATE-IDEMPOTENT.json</code></td><td>541</td><td><code>f2715ef18f2c38105340720b874403d109cfbc9dbd21cc626b58f57d4357b390</code></td></tr><tr><td><code>evidence/cases/COMPENSATE-INVENTORY.json</code></td><td>542</td><td><code>43051c763ece634d1ac35a88ec7e82a3cbf5b93fc674fd076a3acf7a9d1a6f8d</code></td></tr><tr><td><code>evidence/cases/CRM-409-ALREADY-STATUS.json</code></td><td>447</td><td><code>8139b4ac469621ac7937e4aba21106e0350f1ee8260614e96a86e8481453ac80</code></td></tr><tr><td><code>evidence/cases/CRM-AUTH-FAILURE.json</code></td><td>493</td><td><code>20fcd4bab50095cf4d3756a0756eef17db9b8b98047dd4033765340b2255de5a</code></td></tr><tr><td><code>evidence/cases/CRM-HTTP-DEMO.json</code></td><td>521</td><td><code>8b0a2c65af30bd97f69c9e126f1f2b998402c500a05e87997ec2c71b374a5f96</code></td></tr><tr><td><code>evidence/cases/GOVERNANCE-BULK-REPLAY.json</code></td><td>606</td><td><code>5819ca750b2aebb4ded8518db1d3a83b380b52472863efbd9f800d1576ffe259</code></td></tr><tr><td><code>evidence/cases/GOVERNANCE-PAUSE.json</code></td><td>522</td><td><code>274c3077a536735cfdf476c96bfb1c0638dc7da468bf81902a0908cb203ca05d</code></td></tr><tr><td><code>evidence/cases/HTTP-429-RETRY-AFTER.json</code></td><td>500</td><td><code>8abada8ace4ecde336394122f2f9c1e106215368c6d06b113b3a69fd15925025</code></td></tr><tr><td><code>evidence/cases/INVENTORY-200-APPLIED.json</code></td><td>528</td><td><code>a9446086c113bfe961b4630679388d5008986d9587b1157806decedf768aab74</code></td></tr><tr><td><code>evidence/cases/INVENTORY-202-ACCEPTED.json</code></td><td>536</td><td><code>e225459337b03c944b8db38126b3da2d8e84ebb3e4852d5f770aa845e924e801</code></td></tr><tr><td><code>evidence/cases/INVENTORY-HTTP-DEMO.json</code></td><td>581</td><td><code>f575591f0380906ffd27df6ace2aa1e73f3753d6327b302171b94a72c09128fe</code></td></tr><tr><td><code>evidence/cases/PROTOCOL-MALFORMED-BODY.json</code></td><td>520</td><td><code>aebcc01714b5eb7923b2db40c3d8b74781be82145941e3bebe55a1614c56d344</code></td></tr><tr><td><code>evidence/cases/RECOVERY-AFTER-DOWNSTREAM-SUCCESS.json</code></td><td>571</td><td><code>c1df5e4d43585dca2c8bf95d7eb6c6a847189b4a85e5ca4bb8dc6472e95c440e</code></td></tr><tr><td><code>evidence/cases/RECOVERY-FILE-H2.json</code></td><td>600</td><td><code>848ee4ae02c78661b107b21e7562bca5feb4c18d072fbd664cc28a888e1faf01</code></td></tr><tr><td><code>evidence/cases/RETRY-EXHAUSTED-AD.json</code></td><td>491</td><td><code>d18e777a2d4a4e507329d2a68d1b2b71a9f624c14fe4ef8db96121c0a4ea27a7</code></td></tr><tr><td><code>evidence/cases/RETRY-PERMANENT-ZERO.json</code></td><td>601</td><td><code>3c88cef1bd125c5fc86a6034a57fab98318aa4b11834e53848c787795439c7fc</code></td></tr><tr><td><code>evidence/cases/RETRY-TRANSIENT-THEN-SUCCESS.json</code></td><td>547</td><td><code>a7e1fe20b5d105e04371d2c67a96fb085548318beb1c4fa7a8e9edb0d1b5b5f9</code></td></tr><tr><td><code>evidence/cases/SCHEDULE-BATCH-DRAIN.json</code></td><td>521</td><td><code>e455555485f0d4917cb65a75d93d1bfd229c8d7cc72fb47fd8bf744c00cf6a7a</code></td></tr><tr><td><code>evidence/cases/SCHEDULE-CONCURRENT-CLAIM.json</code></td><td>531</td><td><code>9a66adde624d823ecacdf2cc8182909532bc53bec1b7b372a6aa80d76cb75398</code></td></tr><tr><td><code>evidence/cases/SCHEDULE-DUE-ONLY.json</code></td><td>534</td><td><code>ad17fa1879b918baf65cef08ec5a37954ef130dde63b53c5cb1c3de71665efa1</code></td></tr><tr><td><code>evidence/cases/SCHEDULE-INDEX-PLAN.json</code></td><td>1015</td><td><code>f7c5f07c082132d7a8accd2ddc0938366e056dee3d0bac2f8bf1cfc153eec575</code></td></tr><tr><td><code>evidence/cases/UNKNOWN-APPLIED.json</code></td><td>567</td><td><code>cfaf7ae07bb6ff9277c9e3b9404169fd34d9727f0409f349130c30ef6086b9ab</code></td></tr><tr><td><code>evidence/cases/UNKNOWN-NOT-FOUND.json</code></td><td>593</td><td><code>9617878531311fe6abac6ff6ecf66298d0f3c1eb31464ebf40139dd0f4cd3b7a</code></td></tr><tr><td><code>evidence/cases/UNKNOWN-PROCESSING.json</code></td><td>556</td><td><code>20d39a9002078307651615065a34365f9c42981ddae2ac4f7c62d91be71755ad</code></td></tr><tr><td><code>evidence/cases/UNKNOWN-QUERY-UNAVAILABLE.json</code></td><td>563</td><td><code>885f0b8f1f515b7943a9f51591adc8d902aa17c71e6219912e7d679527b22a1a</code></td></tr><tr><td><code>evidence/cases/UNKNOWN-REJECTED.json</code></td><td>581</td><td><code>6b9afcf35575047ea6b35fe18bcc9a3d148309bfa869b254286d947ebd756c7a</code></td></tr><tr><td><code>evidence/cases/VENDOR-NO-QUERY-CONTRACT.json</code></td><td>503</td><td><code>0063904a11def2d37032b64b0036211a80c6f0f1884e35f1c1535e8b217d1a27</code></td></tr><tr><td><code>evidence/environment.json</code></td><td>917</td><td><code>0d2d83fe6ef6c52ba1c8033d2eeac6d6e4bf1f10fc7dcc8a78923469718e570d</code></td></tr><tr><td><code>evidence/sql-explain.txt</code></td><td>502</td><td><code>9d425767168a590a02498341ceca23d81a370bf8d552cb745872651fb2e0740b</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.api.NotificationApiVerificationTest.xml</code></td><td>19699</td><td><code>b723ca24e40f7b770a05bc29154e3e3a1c29398cbb0fb38923045dcfa50e27b5</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.application.DeliveryEngineVerificationTest.xml</code></td><td>21772</td><td><code>b86d1d4739e61fd1b83667950c8daab1f842228402b534e99e656aa329596773</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest.xml</code></td><td>20117</td><td><code>eb6427e6d3fff9faf89adacb039fb6afb956cb64b35982933ffcaaac5da42633</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.persistence.FileRecoveryVerificationTest.xml</code></td><td>19720</td><td><code>afd57e73f50ea0bb13c0d2ad2dc37e7f99624095cc5cebf94096d541f26cc49c</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.persistence.PersistenceVerificationTest.xml</code></td><td>20418</td><td><code>4365843a2439cc351e8ebf1f84eaa8e5b391e3534396ee5e30fb222d54db6b6a</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.provider.ProviderStrategyVerificationTest.xml</code></td><td>20559</td><td><code>f445d1680b34b199776c3f601338ab0a3ac46f427ef4a4d61519d9ae2bff4bef</code></td></tr><tr><td><code>junit/TEST-com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest.xml</code></td><td>20174</td><td><code>5801a7328e44b11fdd0a65b84523eaf8a83a609247267470464c8bbd95d779d0</code></td></tr></tbody></table></div><p class="small">最终生成的 <code>artifact-manifest.sha256</code> 还包含 HTML 报告本身的摘要。</p><details><summary>Case 清单</summary><pre class="raw">[
+  {&quot;caseId&quot;:&quot;ACCEPT-VALID&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;ACCEPT-DUPLICATE-SAME&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;ACCEPT-DUPLICATE-CONFLICT&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;ACCEPT-CONCURRENT&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;API-202-ACCEPTED&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;required&quot;:true},
+
+  {&quot;caseId&quot;:&quot;AD-200-CODE-0&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;AD-200-TEMP-BUSY&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;AD-200-INVALID-CLICK&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;CRM-409-ALREADY-STATUS&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;INVENTORY-202-ACCEPTED&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;INVENTORY-200-APPLIED&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;PROTOCOL-MALFORMED-BODY&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;VENDOR-NO-QUERY-CONTRACT&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;AD-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;CRM-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;INVENTORY-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;required&quot;:true},
+
+  {&quot;caseId&quot;:&quot;UNKNOWN-APPLIED&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;UNKNOWN-NOT-FOUND&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;UNKNOWN-PROCESSING&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;UNKNOWN-QUERY-UNAVAILABLE&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;UNKNOWN-REJECTED&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;RECOVERY-AFTER-DOWNSTREAM-SUCCESS&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;required&quot;:true},
+
+  {&quot;caseId&quot;:&quot;RETRY-TRANSIENT-THEN-SUCCESS&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;RETRY-PERMANENT-ZERO&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;HTTP-429-RETRY-AFTER&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;RETRY-EXHAUSTED-AD&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;COMPENSATE-INVENTORY&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;COMPENSATE-IDEMPOTENT&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;COMPENSATE-FAILURE&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;CRM-AUTH-FAILURE&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;required&quot;:true},
+
+  {&quot;caseId&quot;:&quot;SCHEDULE-DUE-ONLY&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;SCHEDULE-INDEX-PLAN&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;SCHEDULE-CONCURRENT-CLAIM&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;SCHEDULE-BATCH-DRAIN&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;RECOVERY-FILE-H2&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;GOVERNANCE-PAUSE&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;GOVERNANCE-BULK-REPLAY&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;required&quot;:true},
+  {&quot;caseId&quot;:&quot;AUDIT-REDACTION&quot;,&quot;category&quot;:&quot;审计与安全&quot;,&quot;required&quot;:true}
+]
+</pre></details><details><summary>Case 汇总 JSONL</summary><pre class="raw">{&quot;caseId&quot;:&quot;ACCEPT-CONCURRENT&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;acceptance&quot;,&quot;given&quot;:&quot;两个线程同时提交相同业务事件&quot;,&quot;expected&quot;:&quot;唯一索引收敛为一个任务&quot;,&quot;actual&quot;:{&quot;sameNotificationId&quot;:true,&quot;rowCount&quot;:1},&quot;requirementIds&quot;:[&quot;R-IDEMPOTENCY&quot;,&quot;R-CONCURRENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#concurrentDuplicateCreatesOneTask&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/ACCEPT-CONCURRENT.json&quot;}
+{&quot;caseId&quot;:&quot;ACCEPT-DUPLICATE-CONFLICT&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;acceptance&quot;,&quot;given&quot;:&quot;同一幂等键携带不同 Payload 指纹&quot;,&quot;expected&quot;:&quot;抛出幂等冲突且不创建新任务&quot;,&quot;actual&quot;:{&quot;errorType&quot;:&quot;IdempotencyConflictException&quot;,&quot;rowCount&quot;:1},&quot;requirementIds&quot;:[&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#duplicateDifferentPayloadConflicts&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/ACCEPT-DUPLICATE-CONFLICT.json&quot;}
+{&quot;caseId&quot;:&quot;ACCEPT-DUPLICATE-SAME&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;acceptance&quot;,&quot;given&quot;:&quot;同一幂等键和相同 Payload 提交两次&quot;,&quot;expected&quot;:&quot;返回原任务且数据库只有一条记录&quot;,&quot;actual&quot;:{&quot;sameNotificationId&quot;:true,&quot;rowCount&quot;:1},&quot;requirementIds&quot;:[&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#duplicateSamePayloadReturnsOriginalTask&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/ACCEPT-DUPLICATE-SAME.json&quot;}
+{&quot;caseId&quot;:&quot;ACCEPT-VALID&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;acceptance&quot;,&quot;given&quot;:&quot;合法广告通知&quot;,&quot;expected&quot;:&quot;任务在返回前持久化为 PENDING 并带有调度时间&quot;,&quot;actual&quot;:{&quot;created&quot;:true,&quot;status&quot;:&quot;PENDING&quot;,&quot;nextActionAt&quot;:&quot;2026-07-14T02:00:00Z&quot;},&quot;requirementIds&quot;:[&quot;R-ACCEPT&quot;,&quot;R-PERSIST&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#acceptsAndPersistsValidTask&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/ACCEPT-VALID.json&quot;}
+{&quot;caseId&quot;:&quot;AD-200-CODE-0&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;ad&quot;,&quot;given&quot;:&quot;广告供应商返回 HTTP 200 和业务码 0&quot;,&quot;expected&quot;:&quot;成功且请求映射包含 API Key 与幂等键&quot;,&quot;actual&quot;:{&quot;method&quot;:&quot;POST&quot;,&quot;hasApiKey&quot;:true,&quot;idempotencyKey&quot;:&quot;request-1&quot;,&quot;success&quot;:true},&quot;requirementIds&quot;:[&quot;R-ADAPTER&quot;,&quot;R-SUCCESS&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adSuccessAndMapping&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/AD-200-CODE-0.json&quot;}
+{&quot;caseId&quot;:&quot;AD-200-INVALID-CLICK&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;ad&quot;,&quot;given&quot;:&quot;广告供应商返回 click id 无效&quot;,&quot;expected&quot;:&quot;分类为永久业务失败&quot;,&quot;actual&quot;:{&quot;evaluation&quot;:&quot;PERMANENT&quot;},&quot;requirementIds&quot;:[&quot;R-PERMANENT-FAILURE&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adInvalidClickIsPermanent&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/AD-200-INVALID-CLICK.json&quot;}
+{&quot;caseId&quot;:&quot;AD-200-TEMP-BUSY&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;ad&quot;,&quot;given&quot;:&quot;广告供应商返回 HTTP 200 和业务码 1008&quot;,&quot;expected&quot;:&quot;分类为可重试业务失败&quot;,&quot;actual&quot;:{&quot;evaluation&quot;:&quot;RETRYABLE&quot;,&quot;vendorCode&quot;:&quot;1008&quot;},&quot;requirementIds&quot;:[&quot;R-BUSINESS-CODE&quot;,&quot;R-RETRY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#adBusinessCodeCanFailWithinHttp200&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/AD-200-TEMP-BUSY.json&quot;}
+{&quot;caseId&quot;:&quot;AD-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;ad&quot;,&quot;given&quot;:&quot;广告适配器通过统一网关调用本地 HTTP 供应商&quot;,&quot;expected&quot;:&quot;真实 POST 请求格式正确并解析成功响应&quot;,&quot;actual&quot;:{&quot;method&quot;:&quot;POST&quot;,&quot;path&quot;:&quot;/v1/conversions/register&quot;,&quot;body&quot;:&quot;{\&quot;click_id\&quot;:\&quot;C1\&quot;,\&quot;user_ref\&quot;:\&quot;U1\&quot;,\&quot;registered_at\&quot;:1}&quot;},&quot;requirementIds&quot;:[&quot;R-DEMO-AD&quot;,&quot;R-UNIFIED-GATEWAY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#adDemoUsesRealLocalHttpCall&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/AD-HTTP-DEMO.json&quot;}
+{&quot;caseId&quot;:&quot;API-202-ACCEPTED&quot;,&quot;category&quot;:&quot;内部受理与幂等&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;api&quot;,&quot;given&quot;:&quot;内部业务系统提交合法异步通知&quot;,&quot;expected&quot;:&quot;返回 202、任务编号、ACCEPTED 和状态查询 Location&quot;,&quot;actual&quot;:{&quot;httpStatus&quot;:202,&quot;location&quot;:&quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8&quot;,&quot;body&quot;:&quot;{\&quot;notificationId\&quot;:\&quot;a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;,\&quot;status\&quot;:\&quot;ACCEPTED\&quot;,\&quot;created\&quot;:true,\&quot;statusUrl\&quot;:\&quot;/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8\&quot;}&quot;},&quot;requirementIds&quot;:[&quot;R-ACCEPT&quot;,&quot;R-202-SEMANTICS&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.api.NotificationApiVerificationTest#acceptedResponseUsesStandardAsyncSemantics&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/API-202-ACCEPTED.json&quot;}
+{&quot;caseId&quot;:&quot;AUDIT-REDACTION&quot;,&quot;category&quot;:&quot;审计与安全&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;audit&quot;,&quot;given&quot;:&quot;请求包含 Authorization、邮箱和超长响应&quot;,&quot;expected&quot;:&quot;统一网关产生审计且敏感字段被屏蔽&quot;,&quot;actual&quot;:{&quot;authorization&quot;:&quot;***&quot;,&quot;body&quot;:&quot;{\&quot;email\&quot;:\&quot;***\&quot;,\&quot;userId\&quot;:\&quot;U1\&quot;}&quot;},&quot;requirementIds&quot;:[&quot;R-AUDIT&quot;,&quot;R-SECURITY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#gatewayAuditMasksSecretsAndPersonalData&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/AUDIT-REDACTION.json&quot;}
+{&quot;caseId&quot;:&quot;COMPENSATE-FAILURE&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;订单补偿端口连续三次失败&quot;,&quot;expected&quot;:&quot;有限重试后进入 COMPENSATION_FAILED&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;COMPENSATION_FAILED&quot;,&quot;compensationAttempts&quot;:3},&quot;requirementIds&quot;:[&quot;R-COMPENSATION&quot;,&quot;R-ALERT&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#compensationFailureIsBounded&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/COMPENSATE-FAILURE.json&quot;}
+{&quot;caseId&quot;:&quot;COMPENSATE-IDEMPOTENT&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;同一库存任务重复调用订单补偿&quot;,&quot;expected&quot;:&quot;两次返回成功且订单只发生一次状态迁移&quot;,&quot;actual&quot;:{&quot;first&quot;:true,&quot;second&quot;:true,&quot;orderVersion&quot;:1},&quot;requirementIds&quot;:[&quot;R-COMPENSATION&quot;,&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#compensationIsIdempotent&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/COMPENSATE-IDEMPOTENT.json&quot;}
+{&quot;caseId&quot;:&quot;COMPENSATE-INVENTORY&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;库存明确返回 SKU_NOT_FOUND&quot;,&quot;expected&quot;:&quot;订单状态通过幂等补偿端口更新为 INVENTORY_FAILED&quot;,&quot;actual&quot;:{&quot;taskStatus&quot;:&quot;COMPENSATED&quot;,&quot;orderStatus&quot;:&quot;INVENTORY_FAILED&quot;},&quot;requirementIds&quot;:[&quot;R-COMPENSATION&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#inventorySkuMissingUpdatesOrderState&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/COMPENSATE-INVENTORY.json&quot;}
+{&quot;caseId&quot;:&quot;CRM-409-ALREADY-STATUS&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;crm&quot;,&quot;given&quot;:&quot;CRM 返回 409 和 ALREADY_IN_STATUS&quot;,&quot;expected&quot;:&quot;映射为幂等成功&quot;,&quot;actual&quot;:{&quot;success&quot;:true},&quot;requirementIds&quot;:[&quot;R-IDEMPOTENCY&quot;,&quot;R-CRM&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#crmAlreadyInStatusIsSuccess&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/CRM-409-ALREADY-STATUS.json&quot;}
+{&quot;caseId&quot;:&quot;CRM-AUTH-FAILURE&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;crm&quot;,&quot;given&quot;:&quot;CRM 返回 401&quot;,&quot;expected&quot;:&quot;任务暂停、供应商操作暂停且无重试&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUSPENDED&quot;,&quot;paused&quot;:true},&quot;requirementIds&quot;:[&quot;R-ALERT&quot;,&quot;R-NO-USELESS-RETRY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#crmAuthenticationFailurePausesOperation&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/CRM-AUTH-FAILURE.json&quot;}
+{&quot;caseId&quot;:&quot;CRM-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;crm&quot;,&quot;given&quot;:&quot;CRM 适配器通过统一网关调用本地 HTTP 供应商&quot;,&quot;expected&quot;:&quot;真实 PATCH 请求和 Bearer 鉴权正确&quot;,&quot;actual&quot;:{&quot;method&quot;:&quot;PATCH&quot;,&quot;authorizationPresent&quot;:true},&quot;requirementIds&quot;:[&quot;R-DEMO-CRM&quot;,&quot;R-UNIFIED-GATEWAY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#crmDemoUsesRealPatchCall&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/CRM-HTTP-DEMO.json&quot;}
+{&quot;caseId&quot;:&quot;GOVERNANCE-BULK-REPLAY&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;governance&quot;,&quot;given&quot;:&quot;三个广告失败任务在故障修复后批量重放&quot;,&quot;expected&quot;:&quot;全部进入 RETRY_WAIT，幂等键不变并记录批次号&quot;,&quot;actual&quot;:{&quot;replayed&quot;:3,&quot;retryWaitCount&quot;:3,&quot;idempotencyKeyCount&quot;:3,&quot;signals&quot;:1},&quot;requirementIds&quot;:[&quot;R-BULK-REPLAY&quot;,&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#bulkReplayReschedulesMatchingTasks&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/GOVERNANCE-BULK-REPLAY.json&quot;}
+{&quot;caseId&quot;:&quot;GOVERNANCE-PAUSE&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;governance&quot;,&quot;given&quot;:&quot;同一供应商操作连续发生三次系统性失败&quot;,&quot;expected&quot;:&quot;操作暂停并只产生聚合暂停事件&quot;,&quot;actual&quot;:{&quot;paused&quot;:true,&quot;pauseEvents&quot;:1},&quot;requirementIds&quot;:[&quot;R-ALERT&quot;,&quot;R-GOVERNANCE&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#thresholdPausesSupplierOperation&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/GOVERNANCE-PAUSE.json&quot;}
+{&quot;caseId&quot;:&quot;HTTP-429-RETRY-AFTER&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;retry&quot;,&quot;given&quot;:&quot;广告供应商返回 429 和 Retry-After=120&quot;,&quot;expected&quot;:&quot;等待时间受本地 60 秒上限约束&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;RETRY_WAIT&quot;,&quot;delaySeconds&quot;:60},&quot;requirementIds&quot;:[&quot;R-RETRY&quot;,&quot;R-RATE-LIMIT&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#retryAfterIsCapped&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/HTTP-429-RETRY-AFTER.json&quot;}
+{&quot;caseId&quot;:&quot;INVENTORY-200-APPLIED&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;库存供应商明确返回 APPLIED&quot;,&quot;expected&quot;:&quot;任务成功且不发起状态查询或补偿&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;mutationCalls&quot;:1,&quot;queryCalls&quot;:0},&quot;requirementIds&quot;:[&quot;R-INVENTORY&quot;,&quot;R-SUCCESS&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#inventoryAppliedSucceeds&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/INVENTORY-200-APPLIED.json&quot;}
+{&quot;caseId&quot;:&quot;INVENTORY-202-ACCEPTED&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;库存返回 HTTP 202 和 X-Accepted=true&quot;,&quot;expected&quot;:&quot;结果未知并进入状态查询，不能直接成功&quot;,&quot;actual&quot;:{&quot;success&quot;:false,&quot;evaluation&quot;:&quot;UNKNOWN&quot;},&quot;requirementIds&quot;:[&quot;R-202-SEMANTICS&quot;,&quot;R-RESULT-QUERY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#inventoryAcceptedRequiresQuery&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/INVENTORY-202-ACCEPTED.json&quot;}
+{&quot;caseId&quot;:&quot;INVENTORY-HTTP-DEMO&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;库存适配器通过统一网关调用本地 HTTP 供应商&quot;,&quot;expected&quot;:&quot;真实表单请求包含稳定请求号和负库存变化&quot;,&quot;actual&quot;:{&quot;method&quot;:&quot;POST&quot;,&quot;body&quot;:&quot;request_no=request-1&amp;sku=SKU-1&amp;delta=-2&quot;},&quot;requirementIds&quot;:[&quot;R-DEMO-INVENTORY&quot;,&quot;R-UNIFIED-GATEWAY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest#inventoryDemoUsesRealFormCall&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/INVENTORY-HTTP-DEMO.json&quot;}
+{&quot;caseId&quot;:&quot;PROTOCOL-MALFORMED-BODY&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;provider-common&quot;,&quot;given&quot;:&quot;供应商返回无法解析的 JSON&quot;,&quot;expected&quot;:&quot;分类为协议异常并允许有限重试&quot;,&quot;actual&quot;:{&quot;evaluation&quot;:&quot;RETRYABLE&quot;,&quot;category&quot;:&quot;PROTOCOL_ERROR&quot;},&quot;requirementIds&quot;:[&quot;R-PROTOCOL-ERROR&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#malformedBodyIsProtocolError&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/PROTOCOL-MALFORMED-BODY.json&quot;}
+{&quot;caseId&quot;:&quot;RECOVERY-AFTER-DOWNSTREAM-SUCCESS&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;recovery&quot;,&quot;given&quot;:&quot;供应商已处理，进程在本地成功落库前失去结果&quot;,&quot;expected&quot;:&quot;恢复后查询 APPLIED，修改接口总调用数保持 1&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;mutationCalls&quot;:1},&quot;requirementIds&quot;:[&quot;R-RECOVERY&quot;,&quot;R-RESULT-QUERY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#crashWindowConvergesByStatusQuery&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/RECOVERY-AFTER-DOWNSTREAM-SUCCESS.json&quot;}
+{&quot;caseId&quot;:&quot;RECOVERY-FILE-H2&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;recovery&quot;,&quot;given&quot;:&quot;文件 H2 写入待执行任务后重新创建数据源和 Repository&quot;,&quot;expected&quot;:&quot;任务保持 PENDING 并可继续读取&quot;,&quot;actual&quot;:{&quot;notificationId&quot;:&quot;5fe72912-1d3e-4a01-9c82-6fc5621d0c65&quot;,&quot;statusAfterRestart&quot;:&quot;PENDING&quot;},&quot;requirementIds&quot;:[&quot;R-PERSIST&quot;,&quot;R-RECOVERY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.FileRecoveryVerificationTest#fileDatabaseKeepsAcceptedTaskAcrossComponentRestart&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/RECOVERY-FILE-H2.json&quot;}
+{&quot;caseId&quot;:&quot;RETRY-EXHAUSTED-AD&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;ad&quot;,&quot;given&quot;:&quot;广告供应商连续五次返回 503&quot;,&quot;expected&quot;:&quot;进入 RETRY_EXHAUSTED 并保留任务&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;RETRY_EXHAUSTED&quot;,&quot;attemptCount&quot;:5},&quot;requirementIds&quot;:[&quot;R-RETRY&quot;,&quot;R-BULK-REPLAY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#adRetriesAreBounded&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/RETRY-EXHAUSTED-AD.json&quot;}
+{&quot;caseId&quot;:&quot;RETRY-PERMANENT-ZERO&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;inventory&quot;,&quot;given&quot;:&quot;库存明确返回 INSUFFICIENT_STOCK&quot;,&quot;expected&quot;:&quot;不重试修改接口并更新订单为 INVENTORY_FAILED&quot;,&quot;actual&quot;:{&quot;taskStatus&quot;:&quot;COMPENSATED&quot;,&quot;orderStatus&quot;:&quot;INVENTORY_FAILED&quot;,&quot;mutationCalls&quot;:1},&quot;requirementIds&quot;:[&quot;R-PERMANENT-FAILURE&quot;,&quot;R-COMPENSATION&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#permanentInventoryFailureCompensatesWithoutRetry&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/RETRY-PERMANENT-ZERO.json&quot;}
+{&quot;caseId&quot;:&quot;RETRY-TRANSIENT-THEN-SUCCESS&quot;,&quot;category&quot;:&quot;条件化重试与补偿&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;retry&quot;,&quot;given&quot;:&quot;广告供应商先返回 503，随后成功&quot;,&quot;expected&quot;:&quot;按确定退避时间执行第二次调用并成功&quot;,&quot;actual&quot;:{&quot;retryDelayMillis&quot;:1177,&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;attemptCount&quot;:2},&quot;requirementIds&quot;:[&quot;R-RETRY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#transientFailureRetriesThenSucceeds&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/RETRY-TRANSIENT-THEN-SUCCESS.json&quot;}
+{&quot;caseId&quot;:&quot;SCHEDULE-BATCH-DRAIN&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;scheduler&quot;,&quot;given&quot;:&quot;205 个到期任务，批次大小 100&quot;,&quot;expected&quot;:&quot;按 100、100、5 三批读取，无 OFFSET 且无遗漏&quot;,&quot;actual&quot;:{&quot;batch1&quot;:100,&quot;batch2&quot;:100,&quot;batch3&quot;:5},&quot;requirementIds&quot;:[&quot;R-SCHEDULER&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#fixedBatchesDrainAllDueTasks&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/SCHEDULE-BATCH-DRAIN.json&quot;}
+{&quot;caseId&quot;:&quot;SCHEDULE-CONCURRENT-CLAIM&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;scheduler&quot;,&quot;given&quot;:&quot;两个工作线程持有同一候选任务版本&quot;,&quot;expected&quot;:&quot;只有一个条件更新领取成功&quot;,&quot;actual&quot;:{&quot;firstClaim&quot;:true,&quot;secondClaim&quot;:false},&quot;requirementIds&quot;:[&quot;R-CONCURRENCY&quot;,&quot;R-SCHEDULER&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest#optimisticClaimAllowsSingleOwner&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/SCHEDULE-CONCURRENT-CLAIM.json&quot;}
+{&quot;caseId&quot;:&quot;SCHEDULE-DUE-ONLY&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;scheduler&quot;,&quot;given&quot;:&quot;1000 个未来任务和 3 个到期任务&quot;,&quot;expected&quot;:&quot;固定批次查询只返回到期任务并按时间和 ID 排序&quot;,&quot;actual&quot;:{&quot;dueCount&quot;:3,&quot;firstAction&quot;:&quot;2026-07-14T01:59:57Z&quot;},&quot;requirementIds&quot;:[&quot;R-SCHEDULER-INDEX&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#dueQueryDoesNotReadFutureTasks&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/SCHEDULE-DUE-ONLY.json&quot;}
+{&quot;caseId&quot;:&quot;SCHEDULE-INDEX-PLAN&quot;,&quot;category&quot;:&quot;调度、恢复与治理&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;scheduler&quot;,&quot;given&quot;:&quot;执行到期和最近任务 EXPLAIN&quot;,&quot;expected&quot;:&quot;两个计划均使用 idx_notification_task_next_action&quot;,&quot;actual&quot;:{&quot;duePlan&quot;:&quot;SELECT\n    \&quot;ID\&quot;,\n    \&quot;STATUS\&quot;,\n    \&quot;VERSION\&quot;,\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &lt;= ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &lt;= ?1\nORDER BY 4, 1\nFETCH FIRST ?2 ROWS ONLY\n/* index sorted */&quot;,&quot;nextPlan&quot;:&quot;SELECT\n    \&quot;NEXT_ACTION_AT\&quot;\nFROM \&quot;PUBLIC\&quot;.\&quot;NOTIFICATION_TASK\&quot;\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT &gt; ?1 */\nWHERE \&quot;NEXT_ACTION_AT\&quot; &gt; ?1\nORDER BY 1, \&quot;ID\&quot;\nFETCH FIRST ROW ONLY\n/* index sorted */&quot;},&quot;requirementIds&quot;:[&quot;R-SCHEDULER-INDEX&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.persistence.PersistenceVerificationTest#schedulerQueriesUseTimeIndex&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/SCHEDULE-INDEX-PLAN.json&quot;}
+{&quot;caseId&quot;:&quot;UNKNOWN-APPLIED&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;unknown-result&quot;,&quot;given&quot;:&quot;库存读取超时，状态查询返回 APPLIED&quot;,&quot;expected&quot;:&quot;任务成功且修改接口调用总数为 1&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;mutationCalls&quot;:1,&quot;queryCalls&quot;:1},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;,&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#timeoutThenAppliedQueryAvoidsDuplicateMutation&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/UNKNOWN-APPLIED.json&quot;}
+{&quot;caseId&quot;:&quot;UNKNOWN-NOT-FOUND&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;unknown-result&quot;,&quot;given&quot;:&quot;库存读取超时，查询确认 NOT_FOUND，随后重试成功&quot;,&quot;expected&quot;:&quot;确认未执行后沿用原请求号重试&quot;,&quot;actual&quot;:{&quot;retryDelayMillis&quot;:1064,&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;sameRequestBody&quot;:true},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;,&quot;R-IDEMPOTENCY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#notFoundQueryAllowsRetryWithSameRequestId&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/UNKNOWN-NOT-FOUND.json&quot;}
+{&quot;caseId&quot;:&quot;UNKNOWN-PROCESSING&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;unknown-result&quot;,&quot;given&quot;:&quot;库存返回 202，第一次查询 PROCESSING，第二次查询 APPLIED&quot;,&quot;expected&quot;:&quot;只重复查询且不重复修改&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUCCEEDED&quot;,&quot;mutationCalls&quot;:1,&quot;queryCalls&quot;:2},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#processingStateSchedulesAnotherQuery&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/UNKNOWN-PROCESSING.json&quot;}
+{&quot;caseId&quot;:&quot;UNKNOWN-QUERY-UNAVAILABLE&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;unknown-result&quot;,&quot;given&quot;:&quot;修改结果未知且查询接口连续三次不可用&quot;,&quot;expected&quot;:&quot;进入 SUSPENDED 且修改接口不重复调用&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;SUSPENDED&quot;,&quot;mutationCalls&quot;:1,&quot;queryCalls&quot;:3},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;,&quot;R-ALERT&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#unavailableQuerySuspendsTask&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/UNKNOWN-QUERY-UNAVAILABLE.json&quot;}
+{&quot;caseId&quot;:&quot;UNKNOWN-REJECTED&quot;,&quot;category&quot;:&quot;未知结果与二次确认&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;unknown-result&quot;,&quot;given&quot;:&quot;库存调用结果未知，查询返回 REJECTED&quot;,&quot;expected&quot;:&quot;禁止修改重试并更新订单为库存失败&quot;,&quot;actual&quot;:{&quot;status&quot;:&quot;COMPENSATED&quot;,&quot;orderStatus&quot;:&quot;INVENTORY_FAILED&quot;,&quot;mutationCalls&quot;:1},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;,&quot;R-COMPENSATION&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.application.DeliveryEngineVerificationTest#rejectedQueryTriggersCompensation&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/UNKNOWN-REJECTED.json&quot;}
+{&quot;caseId&quot;:&quot;VENDOR-NO-QUERY-CONTRACT&quot;,&quot;category&quot;:&quot;供应商协议与成功判定&quot;,&quot;result&quot;:&quot;PASS&quot;,&quot;scenario&quot;:&quot;provider-contract&quot;,&quot;given&quot;:&quot;关键供应商适配器缺少结果查询策略&quot;,&quot;expected&quot;:&quot;注册表拒绝加载&quot;,&quot;actual&quot;:{&quot;errorType&quot;:&quot;IllegalStateException&quot;},&quot;requirementIds&quot;:[&quot;R-RESULT-QUERY&quot;],&quot;testLocation&quot;:&quot;com.rcjabin.notification.provider.ProviderStrategyVerificationTest#registryRejectsAdapterWithoutQueryContract&quot;,&quot;error&quot;:&quot;&quot;,&quot;evidenceFile&quot;:&quot;REPORT/evidence/cases/VENDOR-NO-QUERY-CONTRACT.json&quot;}
+</pre></details></section></main><script>(function(){function show(name){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===name)});document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===name)});window.scrollTo(0,0)}document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});document.querySelectorAll('.case-link,.mind a').forEach(function(a){a.addEventListener('click',function(){show('cases');setTimeout(function(){var n=document.querySelector(a.getAttribute('href'));if(n)n.scrollIntoView()},0)})});})();</script></body></html>

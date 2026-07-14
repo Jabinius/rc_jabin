@@ -1,0 +1,15 @@
+{
+  "caseId" : "ACCEPT-DUPLICATE-CONFLICT",
+  "requirementIds" : [ "R-IDEMPOTENCY" ],
+  "scenario" : "acceptance",
+  "given" : "同一幂等键携带不同 Payload 指纹",
+  "expected" : "抛出幂等冲突且不创建新任务",
+  "actual" : {
+    "errorType" : "IdempotencyConflictException",
+    "rowCount" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "duplicateDifferentPayloadConflicts",
+  "recordedAt" : "2026-07-14T11:45:27.840Z"
+}

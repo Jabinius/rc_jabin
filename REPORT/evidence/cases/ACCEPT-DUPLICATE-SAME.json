@@ -1,0 +1,15 @@
+{
+  "caseId" : "ACCEPT-DUPLICATE-SAME",
+  "requirementIds" : [ "R-IDEMPOTENCY" ],
+  "scenario" : "acceptance",
+  "given" : "同一幂等键和相同 Payload 提交两次",
+  "expected" : "返回原任务且数据库只有一条记录",
+  "actual" : {
+    "sameNotificationId" : true,
+    "rowCount" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "duplicateSamePayloadReturnsOriginalTask",
+  "recordedAt" : "2026-07-14T11:45:26.561Z"
+}

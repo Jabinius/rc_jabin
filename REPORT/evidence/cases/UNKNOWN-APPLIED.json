@@ -1,0 +1,16 @@
+{
+  "caseId" : "UNKNOWN-APPLIED",
+  "requirementIds" : [ "R-RESULT-QUERY", "R-IDEMPOTENCY" ],
+  "scenario" : "unknown-result",
+  "given" : "库存读取超时，状态查询返回 APPLIED",
+  "expected" : "任务成功且修改接口调用总数为 1",
+  "actual" : {
+    "status" : "SUCCEEDED",
+    "mutationCalls" : 1,
+    "queryCalls" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "timeoutThenAppliedQueryAvoidsDuplicateMutation",
+  "recordedAt" : "2026-07-14T11:45:32.263Z"
+}

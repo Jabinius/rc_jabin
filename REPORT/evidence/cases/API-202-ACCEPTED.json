@@ -1,0 +1,16 @@
+{
+  "caseId" : "API-202-ACCEPTED",
+  "requirementIds" : [ "R-ACCEPT", "R-202-SEMANTICS" ],
+  "scenario" : "api",
+  "given" : "内部业务系统提交合法异步通知",
+  "expected" : "返回 202、任务编号、ACCEPTED 和状态查询 Location",
+  "actual" : {
+    "httpStatus" : 202,
+    "location" : "/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8",
+    "body" : "{\"notificationId\":\"a933dc91-ec07-477f-86a3-9aa570bc84d8\",\"status\":\"ACCEPTED\",\"created\":true,\"statusUrl\":\"/internal/notifications/a933dc91-ec07-477f-86a3-9aa570bc84d8\"}"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.api.NotificationApiVerificationTest",
+  "testMethod" : "acceptedResponseUsesStandardAsyncSemantics",
+  "recordedAt" : "2026-07-14T11:45:30.042Z"
+}

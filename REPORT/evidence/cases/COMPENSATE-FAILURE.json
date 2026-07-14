@@ -1,0 +1,15 @@
+{
+  "caseId" : "COMPENSATE-FAILURE",
+  "requirementIds" : [ "R-COMPENSATION", "R-ALERT" ],
+  "scenario" : "inventory",
+  "given" : "订单补偿端口连续三次失败",
+  "expected" : "有限重试后进入 COMPENSATION_FAILED",
+  "actual" : {
+    "status" : "COMPENSATION_FAILED",
+    "compensationAttempts" : 3
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "compensationFailureIsBounded",
+  "recordedAt" : "2026-07-14T11:45:31.814Z"
+}

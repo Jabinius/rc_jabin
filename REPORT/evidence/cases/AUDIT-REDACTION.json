@@ -1,0 +1,15 @@
+{
+  "caseId" : "AUDIT-REDACTION",
+  "requirementIds" : [ "R-AUDIT", "R-SECURITY" ],
+  "scenario" : "audit",
+  "given" : "请求包含 Authorization、邮箱和超长响应",
+  "expected" : "统一网关产生审计且敏感字段被屏蔽",
+  "actual" : {
+    "authorization" : "***",
+    "body" : "{\"email\":\"***\",\"userId\":\"U1\"}"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest",
+  "testMethod" : "gatewayAuditMasksSecretsAndPersonalData",
+  "recordedAt" : "2026-07-14T11:45:33.431Z"
+}

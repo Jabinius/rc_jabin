@@ -1,0 +1,14 @@
+{
+  "caseId" : "CRM-409-ALREADY-STATUS",
+  "requirementIds" : [ "R-IDEMPOTENCY", "R-CRM" ],
+  "scenario" : "crm",
+  "given" : "CRM 返回 409 和 ALREADY_IN_STATUS",
+  "expected" : "映射为幂等成功",
+  "actual" : {
+    "success" : true
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "crmAlreadyInStatusIsSuccess",
+  "recordedAt" : "2026-07-14T11:45:25.051Z"
+}

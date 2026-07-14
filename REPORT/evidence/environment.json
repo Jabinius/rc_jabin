@@ -1,0 +1,16 @@
+{
+  "generatedAt" : "2026-07-14T11:45:35.663Z",
+  "javaVersion" : "1.8.0_352",
+  "javaVendor" : "Amazon.com Inc.",
+  "osName" : "Mac OS X",
+  "osVersion" : "26.5",
+  "osArch" : "aarch64",
+  "fileEncoding" : "UTF-8",
+  "timezone" : "Asia/Shanghai",
+  "workingDirectory" : "/Users/jabin/workspace/java_workspace/rc_jabin",
+  "project" : "com.rcjabin:api-notification-service:1.0.0-SNAPSHOT",
+  "javaTarget" : "1.8",
+  "springBootVersion" : "2.7.18",
+  "mavenVersion" : "exit=0\nApache Maven 3.9.1 (2e178502fcdbffc201671fb2537d0cb4b4cc58f8)\nMaven home: /Users/jabin/maven/apache-maven-3.9.1\nJava version: 1.8.0_352, vendor: Amazon.com Inc., runtime: /Users/jabin/Library/Java/JavaVirtualMachines/corretto-1.8.0_352/Contents/Home/jre\nDefault locale: zh_CN, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"26.5\", arch: \"aarch64\", family: \"mac\"",
+  "testEvidence" : "JUnit 断言与固定响应脚本"
+}

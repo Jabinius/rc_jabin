@@ -1,0 +1,14 @@
+{
+  "caseId" : "AD-200-INVALID-CLICK",
+  "requirementIds" : [ "R-PERMANENT-FAILURE" ],
+  "scenario" : "ad",
+  "given" : "广告供应商返回 click id 无效",
+  "expected" : "分类为永久业务失败",
+  "actual" : {
+    "evaluation" : "PERMANENT"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "adInvalidClickIsPermanent",
+  "recordedAt" : "2026-07-14T11:45:25.037Z"
+}

@@ -1,0 +1,16 @@
+{
+  "caseId" : "RETRY-PERMANENT-ZERO",
+  "requirementIds" : [ "R-PERMANENT-FAILURE", "R-COMPENSATION" ],
+  "scenario" : "inventory",
+  "given" : "库存明确返回 INSUFFICIENT_STOCK",
+  "expected" : "不重试修改接口并更新订单为 INVENTORY_FAILED",
+  "actual" : {
+    "taskStatus" : "COMPENSATED",
+    "orderStatus" : "INVENTORY_FAILED",
+    "mutationCalls" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "permanentInventoryFailureCompensatesWithoutRetry",
+  "recordedAt" : "2026-07-14T11:45:30.482Z"
+}

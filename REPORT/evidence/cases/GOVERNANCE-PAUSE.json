@@ -1,0 +1,15 @@
+{
+  "caseId" : "GOVERNANCE-PAUSE",
+  "requirementIds" : [ "R-ALERT", "R-GOVERNANCE" ],
+  "scenario" : "governance",
+  "given" : "同一供应商操作连续发生三次系统性失败",
+  "expected" : "操作暂停并只产生聚合暂停事件",
+  "actual" : {
+    "paused" : true,
+    "pauseEvents" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest",
+  "testMethod" : "thresholdPausesSupplierOperation",
+  "recordedAt" : "2026-07-14T11:45:25.736Z"
+}

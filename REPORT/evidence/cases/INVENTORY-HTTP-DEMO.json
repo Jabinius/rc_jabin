@@ -1,0 +1,15 @@
+{
+  "caseId" : "INVENTORY-HTTP-DEMO",
+  "requirementIds" : [ "R-DEMO-INVENTORY", "R-UNIFIED-GATEWAY" ],
+  "scenario" : "inventory",
+  "given" : "库存适配器通过统一网关调用本地 HTTP 供应商",
+  "expected" : "真实表单请求包含稳定请求号和负库存变化",
+  "actual" : {
+    "method" : "POST",
+    "body" : "request_no=request-1&sku=SKU-1&delta=-2"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest",
+  "testMethod" : "inventoryDemoUsesRealFormCall",
+  "recordedAt" : "2026-07-14T11:45:33.435Z"
+}

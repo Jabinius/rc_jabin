@@ -1,0 +1,17 @@
+{
+  "caseId" : "GOVERNANCE-BULK-REPLAY",
+  "requirementIds" : [ "R-BULK-REPLAY", "R-IDEMPOTENCY" ],
+  "scenario" : "governance",
+  "given" : "三个广告失败任务在故障修复后批量重放",
+  "expected" : "全部进入 RETRY_WAIT，幂等键不变并记录批次号",
+  "actual" : {
+    "replayed" : 3,
+    "retryWaitCount" : 3,
+    "idempotencyKeyCount" : 3,
+    "signals" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest",
+  "testMethod" : "bulkReplayReschedulesMatchingTasks",
+  "recordedAt" : "2026-07-14T11:45:26.211Z"
+}

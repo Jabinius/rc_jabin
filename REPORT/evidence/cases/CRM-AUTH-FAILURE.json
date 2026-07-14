@@ -1,0 +1,15 @@
+{
+  "caseId" : "CRM-AUTH-FAILURE",
+  "requirementIds" : [ "R-ALERT", "R-NO-USELESS-RETRY" ],
+  "scenario" : "crm",
+  "given" : "CRM 返回 401",
+  "expected" : "任务暂停、供应商操作暂停且无重试",
+  "actual" : {
+    "status" : "SUSPENDED",
+    "paused" : true
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "crmAuthenticationFailurePausesOperation",
+  "recordedAt" : "2026-07-14T11:45:32.914Z"
+}

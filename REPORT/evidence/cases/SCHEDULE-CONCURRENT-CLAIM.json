@@ -1,0 +1,15 @@
+{
+  "caseId" : "SCHEDULE-CONCURRENT-CLAIM",
+  "requirementIds" : [ "R-CONCURRENCY", "R-SCHEDULER" ],
+  "scenario" : "scheduler",
+  "given" : "两个工作线程持有同一候选任务版本",
+  "expected" : "只有一个条件更新领取成功",
+  "actual" : {
+    "firstClaim" : true,
+    "secondClaim" : false
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest",
+  "testMethod" : "optimisticClaimAllowsSingleOwner",
+  "recordedAt" : "2026-07-14T11:45:25.958Z"
+}

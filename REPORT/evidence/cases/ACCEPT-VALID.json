@@ -1,0 +1,16 @@
+{
+  "caseId" : "ACCEPT-VALID",
+  "requirementIds" : [ "R-ACCEPT", "R-PERSIST" ],
+  "scenario" : "acceptance",
+  "given" : "合法广告通知",
+  "expected" : "任务在返回前持久化为 PENDING 并带有调度时间",
+  "actual" : {
+    "created" : true,
+    "status" : "PENDING",
+    "nextActionAt" : "2026-07-14T02:00:00Z"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "acceptsAndPersistsValidTask",
+  "recordedAt" : "2026-07-14T11:45:28.055Z"
+}

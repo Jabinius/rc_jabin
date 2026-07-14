@@ -1,0 +1,15 @@
+{
+  "caseId" : "CRM-HTTP-DEMO",
+  "requirementIds" : [ "R-DEMO-CRM", "R-UNIFIED-GATEWAY" ],
+  "scenario" : "crm",
+  "given" : "CRM 适配器通过统一网关调用本地 HTTP 供应商",
+  "expected" : "真实 PATCH 请求和 Bearer 鉴权正确",
+  "actual" : {
+    "method" : "PATCH",
+    "authorizationPresent" : true
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest",
+  "testMethod" : "crmDemoUsesRealPatchCall",
+  "recordedAt" : "2026-07-14T11:45:33.430Z"
+}

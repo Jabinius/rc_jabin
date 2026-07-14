@@ -1,0 +1,16 @@
+{
+  "caseId" : "AD-HTTP-DEMO",
+  "requirementIds" : [ "R-DEMO-AD", "R-UNIFIED-GATEWAY" ],
+  "scenario" : "ad",
+  "given" : "广告适配器通过统一网关调用本地 HTTP 供应商",
+  "expected" : "真实 POST 请求格式正确并解析成功响应",
+  "actual" : {
+    "method" : "POST",
+    "path" : "/v1/conversions/register",
+    "body" : "{\"click_id\":\"C1\",\"user_ref\":\"U1\",\"registered_at\":1}"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.gateway.UnifiedGatewayVerificationTest",
+  "testMethod" : "adDemoUsesRealLocalHttpCall",
+  "recordedAt" : "2026-07-14T11:45:33.424Z"
+}

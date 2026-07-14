@@ -1,0 +1,15 @@
+{
+  "caseId" : "SCHEDULE-INDEX-PLAN",
+  "requirementIds" : [ "R-SCHEDULER-INDEX" ],
+  "scenario" : "scheduler",
+  "given" : "执行到期和最近任务 EXPLAIN",
+  "expected" : "两个计划均使用 idx_notification_task_next_action",
+  "actual" : {
+    "duePlan" : "SELECT\n    \"ID\",\n    \"STATUS\",\n    \"VERSION\",\n    \"NEXT_ACTION_AT\"\nFROM \"PUBLIC\".\"NOTIFICATION_TASK\"\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT <= ?1 */\nWHERE \"NEXT_ACTION_AT\" <= ?1\nORDER BY 4, 1\nFETCH FIRST ?2 ROWS ONLY\n/* index sorted */",
+    "nextPlan" : "SELECT\n    \"NEXT_ACTION_AT\"\nFROM \"PUBLIC\".\"NOTIFICATION_TASK\"\n    /* PUBLIC.IDX_NOTIFICATION_TASK_NEXT_ACTION: NEXT_ACTION_AT > ?1 */\nWHERE \"NEXT_ACTION_AT\" > ?1\nORDER BY 1, \"ID\"\nFETCH FIRST ROW ONLY\n/* index sorted */"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "schedulerQueriesUseTimeIndex",
+  "recordedAt" : "2026-07-14T11:45:26.778Z"
+}

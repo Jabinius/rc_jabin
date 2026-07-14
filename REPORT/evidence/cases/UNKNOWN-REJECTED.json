@@ -1,0 +1,16 @@
+{
+  "caseId" : "UNKNOWN-REJECTED",
+  "requirementIds" : [ "R-RESULT-QUERY", "R-COMPENSATION" ],
+  "scenario" : "unknown-result",
+  "given" : "库存调用结果未知，查询返回 REJECTED",
+  "expected" : "禁止修改重试并更新订单为库存失败",
+  "actual" : {
+    "status" : "COMPENSATED",
+    "orderStatus" : "INVENTORY_FAILED",
+    "mutationCalls" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "rejectedQueryTriggersCompensation",
+  "recordedAt" : "2026-07-14T11:45:31.155Z"
+}

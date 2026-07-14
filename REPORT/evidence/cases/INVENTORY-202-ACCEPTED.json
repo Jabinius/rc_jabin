@@ -1,0 +1,15 @@
+{
+  "caseId" : "INVENTORY-202-ACCEPTED",
+  "requirementIds" : [ "R-202-SEMANTICS", "R-RESULT-QUERY" ],
+  "scenario" : "inventory",
+  "given" : "库存返回 HTTP 202 和 X-Accepted=true",
+  "expected" : "结果未知并进入状态查询，不能直接成功",
+  "actual" : {
+    "success" : false,
+    "evaluation" : "UNKNOWN"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "inventoryAcceptedRequiresQuery",
+  "recordedAt" : "2026-07-14T11:45:25.035Z"
+}

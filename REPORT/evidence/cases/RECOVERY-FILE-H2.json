@@ -1,0 +1,15 @@
+{
+  "caseId" : "RECOVERY-FILE-H2",
+  "requirementIds" : [ "R-PERSIST", "R-RECOVERY" ],
+  "scenario" : "recovery",
+  "given" : "文件 H2 写入待执行任务后重新创建数据源和 Repository",
+  "expected" : "任务保持 PENDING 并可继续读取",
+  "actual" : {
+    "notificationId" : "5fe72912-1d3e-4a01-9c82-6fc5621d0c65",
+    "statusAfterRestart" : "PENDING"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.FileRecoveryVerificationTest",
+  "testMethod" : "fileDatabaseKeepsAcceptedTaskAcrossComponentRestart",
+  "recordedAt" : "2026-07-14T11:45:28.140Z"
+}

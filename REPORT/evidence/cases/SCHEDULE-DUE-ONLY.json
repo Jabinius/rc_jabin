@@ -1,0 +1,15 @@
+{
+  "caseId" : "SCHEDULE-DUE-ONLY",
+  "requirementIds" : [ "R-SCHEDULER-INDEX" ],
+  "scenario" : "scheduler",
+  "given" : "1000 个未来任务和 3 个到期任务",
+  "expected" : "固定批次查询只返回到期任务并按时间和 ID 排序",
+  "actual" : {
+    "dueCount" : 3,
+    "firstAction" : "2026-07-14T01:59:57Z"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "dueQueryDoesNotReadFutureTasks",
+  "recordedAt" : "2026-07-14T11:45:27.626Z"
+}

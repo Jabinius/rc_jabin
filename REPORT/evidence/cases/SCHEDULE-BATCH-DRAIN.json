@@ -1,0 +1,16 @@
+{
+  "caseId" : "SCHEDULE-BATCH-DRAIN",
+  "requirementIds" : [ "R-SCHEDULER" ],
+  "scenario" : "scheduler",
+  "given" : "205 个到期任务，批次大小 100",
+  "expected" : "按 100、100、5 三批读取，无 OFFSET 且无遗漏",
+  "actual" : {
+    "batch1" : 100,
+    "batch2" : 100,
+    "batch3" : 5
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.scheduler.SchedulerAndGovernanceVerificationTest",
+  "testMethod" : "fixedBatchesDrainAllDueTasks",
+  "recordedAt" : "2026-07-14T11:45:25.730Z"
+}

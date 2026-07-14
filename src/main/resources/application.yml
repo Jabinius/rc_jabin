@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/notifications;AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+notification:
+  scheduler:
+    enabled: true
+    batch-size: 100
+    max-idle-millis: 5000
+    lease-millis: 30000
+  audit-file: ./data/audit-events.jsonl
+  providers:
+    ad-base-url: http://127.0.0.1:19081
+    crm-base-url: http://127.0.0.1:19082
+    inventory-base-url: http://127.0.0.1:19083

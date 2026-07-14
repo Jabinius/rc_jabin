@@ -1,0 +1,16 @@
+{
+  "caseId" : "INVENTORY-200-APPLIED",
+  "requirementIds" : [ "R-INVENTORY", "R-SUCCESS" ],
+  "scenario" : "inventory",
+  "given" : "库存供应商明确返回 APPLIED",
+  "expected" : "任务成功且不发起状态查询或补偿",
+  "actual" : {
+    "status" : "SUCCEEDED",
+    "mutationCalls" : 1,
+    "queryCalls" : 0
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "inventoryAppliedSucceeds",
+  "recordedAt" : "2026-07-14T11:45:31.596Z"
+}

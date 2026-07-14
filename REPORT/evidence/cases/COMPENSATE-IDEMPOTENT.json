@@ -1,0 +1,16 @@
+{
+  "caseId" : "COMPENSATE-IDEMPOTENT",
+  "requirementIds" : [ "R-COMPENSATION", "R-IDEMPOTENCY" ],
+  "scenario" : "inventory",
+  "given" : "同一库存任务重复调用订单补偿",
+  "expected" : "两次返回成功且订单只发生一次状态迁移",
+  "actual" : {
+    "first" : true,
+    "second" : true,
+    "orderVersion" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "compensationIsIdempotent",
+  "recordedAt" : "2026-07-14T11:45:33.345Z"
+}

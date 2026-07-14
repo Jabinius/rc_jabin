@@ -1,0 +1,15 @@
+{
+  "caseId" : "RETRY-EXHAUSTED-AD",
+  "requirementIds" : [ "R-RETRY", "R-BULK-REPLAY" ],
+  "scenario" : "ad",
+  "given" : "广告供应商连续五次返回 503",
+  "expected" : "进入 RETRY_EXHAUSTED 并保留任务",
+  "actual" : {
+    "status" : "RETRY_EXHAUSTED",
+    "attemptCount" : 5
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "adRetriesAreBounded",
+  "recordedAt" : "2026-07-14T11:45:32.038Z"
+}

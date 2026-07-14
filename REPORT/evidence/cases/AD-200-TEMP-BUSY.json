@@ -1,0 +1,15 @@
+{
+  "caseId" : "AD-200-TEMP-BUSY",
+  "requirementIds" : [ "R-BUSINESS-CODE", "R-RETRY" ],
+  "scenario" : "ad",
+  "given" : "广告供应商返回 HTTP 200 和业务码 1008",
+  "expected" : "分类为可重试业务失败",
+  "actual" : {
+    "evaluation" : "RETRYABLE",
+    "vendorCode" : "1008"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "adBusinessCodeCanFailWithinHttp200",
+  "recordedAt" : "2026-07-14T11:45:25.042Z"
+}

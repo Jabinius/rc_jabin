@@ -1,0 +1,15 @@
+{
+  "caseId" : "COMPENSATE-INVENTORY",
+  "requirementIds" : [ "R-COMPENSATION" ],
+  "scenario" : "inventory",
+  "given" : "库存明确返回 SKU_NOT_FOUND",
+  "expected" : "订单状态通过幂等补偿端口更新为 INVENTORY_FAILED",
+  "actual" : {
+    "taskStatus" : "COMPENSATED",
+    "orderStatus" : "INVENTORY_FAILED"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "inventorySkuMissingUpdatesOrderState",
+  "recordedAt" : "2026-07-14T11:45:30.266Z"
+}

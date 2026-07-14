@@ -1,0 +1,14 @@
+{
+  "caseId" : "VENDOR-NO-QUERY-CONTRACT",
+  "requirementIds" : [ "R-RESULT-QUERY" ],
+  "scenario" : "provider-contract",
+  "given" : "关键供应商适配器缺少结果查询策略",
+  "expected" : "注册表拒绝加载",
+  "actual" : {
+    "errorType" : "IllegalStateException"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "registryRejectsAdapterWithoutQueryContract",
+  "recordedAt" : "2026-07-14T11:45:25.040Z"
+}

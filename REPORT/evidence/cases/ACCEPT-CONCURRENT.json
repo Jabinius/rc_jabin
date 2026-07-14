@@ -1,0 +1,15 @@
+{
+  "caseId" : "ACCEPT-CONCURRENT",
+  "requirementIds" : [ "R-IDEMPOTENCY", "R-CONCURRENCY" ],
+  "scenario" : "acceptance",
+  "given" : "两个线程同时提交相同业务事件",
+  "expected" : "唯一索引收敛为一个任务",
+  "actual" : {
+    "sameNotificationId" : true,
+    "rowCount" : 1
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.persistence.PersistenceVerificationTest",
+  "testMethod" : "concurrentDuplicateCreatesOneTask",
+  "recordedAt" : "2026-07-14T11:45:26.988Z"
+}

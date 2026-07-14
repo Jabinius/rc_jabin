@@ -1,0 +1,16 @@
+{
+  "caseId" : "UNKNOWN-PROCESSING",
+  "requirementIds" : [ "R-RESULT-QUERY" ],
+  "scenario" : "unknown-result",
+  "given" : "库存返回 202，第一次查询 PROCESSING，第二次查询 APPLIED",
+  "expected" : "只重复查询且不重复修改",
+  "actual" : {
+    "status" : "SUCCEEDED",
+    "mutationCalls" : 1,
+    "queryCalls" : 2
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "processingStateSchedulesAnotherQuery",
+  "recordedAt" : "2026-07-14T11:45:31.377Z"
+}

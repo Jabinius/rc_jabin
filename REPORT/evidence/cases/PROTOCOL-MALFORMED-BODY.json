@@ -1,0 +1,15 @@
+{
+  "caseId" : "PROTOCOL-MALFORMED-BODY",
+  "requirementIds" : [ "R-PROTOCOL-ERROR" ],
+  "scenario" : "provider-common",
+  "given" : "供应商返回无法解析的 JSON",
+  "expected" : "分类为协议异常并允许有限重试",
+  "actual" : {
+    "evaluation" : "RETRYABLE",
+    "category" : "PROTOCOL_ERROR"
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.provider.ProviderStrategyVerificationTest",
+  "testMethod" : "malformedBodyIsProtocolError",
+  "recordedAt" : "2026-07-14T11:45:25.006Z"
+}

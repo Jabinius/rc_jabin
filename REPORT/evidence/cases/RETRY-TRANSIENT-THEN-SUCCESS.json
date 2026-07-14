@@ -1,0 +1,16 @@
+{
+  "caseId" : "RETRY-TRANSIENT-THEN-SUCCESS",
+  "requirementIds" : [ "R-RETRY" ],
+  "scenario" : "retry",
+  "given" : "广告供应商先返回 503，随后成功",
+  "expected" : "按确定退避时间执行第二次调用并成功",
+  "actual" : {
+    "retryDelayMillis" : 1177,
+    "status" : "SUCCEEDED",
+    "attemptCount" : 2
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "transientFailureRetriesThenSucceeds",
+  "recordedAt" : "2026-07-14T11:45:33.130Z"
+}

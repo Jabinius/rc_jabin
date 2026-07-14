@@ -1,0 +1,15 @@
+{
+  "caseId" : "HTTP-429-RETRY-AFTER",
+  "requirementIds" : [ "R-RETRY", "R-RATE-LIMIT" ],
+  "scenario" : "retry",
+  "given" : "广告供应商返回 429 和 Retry-After=120",
+  "expected" : "等待时间受本地 60 秒上限约束",
+  "actual" : {
+    "status" : "RETRY_WAIT",
+    "delaySeconds" : 60
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "retryAfterIsCapped",
+  "recordedAt" : "2026-07-14T11:45:30.928Z"
+}

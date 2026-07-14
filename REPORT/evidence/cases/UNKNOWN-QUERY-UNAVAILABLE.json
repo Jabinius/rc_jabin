@@ -1,0 +1,16 @@
+{
+  "caseId" : "UNKNOWN-QUERY-UNAVAILABLE",
+  "requirementIds" : [ "R-RESULT-QUERY", "R-ALERT" ],
+  "scenario" : "unknown-result",
+  "given" : "修改结果未知且查询接口连续三次不可用",
+  "expected" : "进入 SUSPENDED 且修改接口不重复调用",
+  "actual" : {
+    "status" : "SUSPENDED",
+    "mutationCalls" : 1,
+    "queryCalls" : 3
+  },
+  "result" : "PASS",
+  "testClass" : "com.rcjabin.notification.application.DeliveryEngineVerificationTest",
+  "testMethod" : "unavailableQuerySuspendsTask",
+  "recordedAt" : "2026-07-14T11:45:30.709Z"
+}
